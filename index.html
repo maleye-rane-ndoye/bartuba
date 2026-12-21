@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bar Tuba</title>
+<link rel="icon" href="icone.jpg">
+<link rel="apple-touch-icon" href="icone.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bar Tuba">
+<meta name="claude:search" content="Bar Tuba est un jeu de barman en français, sur fond de photo d'un vrai bar en bord de mer, tenu dans un seul écran fixe. Des tickets de commande tombent et le joueur réalise cocktails, spritz, anisés, cafés et classiques : choix du verre, doses au doseur, shaker, filtration, glace et garniture, puis une note détaillée. Un interrupteur passe du bar à la machine à café ; trois modes : apprenti guidé, barman de mémoire et coup de feu chronométré, plus un carnet de recettes. Simulateur de bar, jeu de formation cocktail.">
+<meta name="description" content="Bar Tuba : le jeu de formation des barmen du Tuba Club, aux Goudes. Cocktails maison, spritz, anisés, cafés et classiques, avec la note du chef.">
+<meta name="theme-color" content="#8a3a1b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bar Tuba · le jeu de formation du Tuba Club">
+<meta property="og:description" content="Entraîne-toi sur les cocktails, spritz, anisés et cafés du Tuba avec Gianni, le chef, ou suis les recettes en vrai au comptoir.">
+<meta property="og:url" content="https://maleye-rane-ndoye.github.io/bartuba/">
+<meta property="og:image" content="https://maleye-rane-ndoye.github.io/bartuba/logo.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Affiche Bar Tuba, au port des Goudes">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Polices du jeu, rangées dans polices/ (pas d'appel à Google) */
+/* latin-ext */ @font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 400; font-display:swap; src: url(polices/CourierPrime-latin-ext-0.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 400; font-display:swap; src: url(polices/CourierPrime-latin-1.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* latin-ext */ @font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display:swap; src: url(polices/CourierPrime-latin-ext-2.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display:swap; src: url(polices/CourierPrime-latin-3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* latin-ext */ @font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400; font-display:swap; src: url(polices/Rubik-latin-ext-4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400; font-display:swap; src: url(polices/Rubik-latin-5.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* latin-ext */ @font-face { font-family: 'Rubik'; font-style: normal; font-weight: 500; font-display:swap; src: url(polices/Rubik-latin-ext-4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Rubik'; font-style: normal; font-weight: 500; font-display:swap; src: url(polices/Rubik-latin-5.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* latin-ext */ @font-face { font-family: 'Rubik'; font-style: normal; font-weight: 700; font-display:swap; src: url(polices/Rubik-latin-ext-4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Rubik'; font-style: normal; font-weight: 700; font-display:swap; src: url(polices/Rubik-latin-5.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* latin-ext */ @font-face { font-family: 'Yellowtail'; font-style: normal; font-weight: 400; font-display:swap; src: url(polices/Yellowtail-latin-ext-6.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Yellowtail'; font-style: normal; font-weight: 400; font-display:swap; src: url(polices/Yellowtail-latin-7.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<style>
+:root{color-scheme:light dark;--veil:light-dark(rgba(244,241,234,.88),rgba(14,17,19,.9));--card:light-dark(rgba(255,255,255,.95),rgba(30,36,40,.95));--soft:light-dark(#f1ede4,#263035);--ink:light-dark(#1c2124,#eef0ec);--mut:light-dark(#5a6367,#a7b0b3);--line:light-dark(#e2ddd2,#344047);--wood:#8a3a1b;--teal:#159b91;--sea:#2a78b5;--yel:#ffd21f;--ok:#1d8a4e;--ko:#c2362b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2a2d2e url(bar.jpg?v=2) center 60%/cover fixed;color:var(--ink);font:15px/1.4 Rubik,system-ui,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--veil);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.b{min-height:42px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;user-select:none;-webkit-user-select:none;line-height:1.15}
+.b.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.sx{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.sx::-webkit-scrollbar{display:none}.sx>*{flex:none}
+.sxw{position:relative}
+.ar{position:absolute;top:0;bottom:2px;width:44px;border:0;padding:0;display:none;align-items:center;z-index:2;background:none}
+.ar span{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:20px;line-height:1;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ar.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--card) 40%,transparent)}
+.ar.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--card) 40%,transparent)}
+.ar.show{display:flex}
+.ar:hover span{background:var(--teal);color:#fff}
+h2{font-size:13px;margin:0 0 6px;font-weight:700;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* Écran titre : l'affiche du jeu, à chaque lancement */
+#splash{position:fixed;inset:0;z-index:40;background:#0b0f12;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
+#splash .bg{position:absolute;inset:-40px;background:url(logo.jpg) center/cover;filter:blur(28px) brightness(.55)}
+#splash img{position:relative;max-width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,.6)}
+#splash.out{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#splash .go{position:absolute;bottom:0;left:0;right:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 14px;margin-bottom:calc(6dvh + env(safe-area-inset-bottom))}
+#splash button{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 20px Rubik,system-ui,sans-serif;color:#2a1a00;background:linear-gradient(#ffe08a,#e0a83a);border:0;border-radius:999px;padding:12px 30px;box-shadow:0 6px 22px rgba(0,0,0,.45);cursor:pointer;min-width:230px}
+#splash button small{font:500 13px Rubik,system-ui,sans-serif;opacity:.75}#splash #bEnter{animation:sp 2.2s ease-in-out infinite}
+#splash #bSvc{background:linear-gradient(#2fc0b3,#127f77);color:#fff}
+#splash .go-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 16px}
+#splash .inst{flex-direction:row;gap:9px;min-width:0;padding:10px 20px 10px 16px;font:600 15px Rubik,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 16px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s,transform .1s}
+#splash .inst:hover{background:rgba(255,255,255,.26)}#splash .inst:active{transform:scale(.97)}#splash .inst svg{flex:none;color:#ffe08a}
+#demo{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(8,10,11,.94)}
+#demo[hidden]{display:none}
+#demo .dm-in{width:min(100%,calc((100dvh - 90px)*16/9),1100px)}
+#demo .dm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#fff;font:600 17px Rubik,system-ui,sans-serif}
+#demo .dm-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+#demo video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+#demo .dm-err{color:#ffd0c8;text-align:center;font:15px Rubik,system-ui,sans-serif;margin:12px 0 0}
+#splash .tip{max-width:420px;margin:-4px 0 0;text-align:center;color:#fff;font:14px Rubik,system-ui,sans-serif;background:rgba(0,0,0,.55);border-radius:10px;padding:8px 12px}
+/* Badge de l'hébergeur en bas à droite : on lui laisse sa place (--nlb), sans le cacher */
+:root{--nlb:0px}
+:root .ft{padding-bottom:calc(8px + env(safe-area-inset-bottom) + var(--nlb))}
+:root .sheet{padding-bottom:calc(22px + env(safe-area-inset-bottom) + var(--nlb))}
+:root #svc{padding-bottom:calc(20px + env(safe-area-inset-bottom) + var(--nlb))}
+:root #splash .go{margin-bottom:calc(6dvh + env(safe-area-inset-bottom) + var(--nlb))}
+@keyframes sp{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){#splash button{animation:none}}
+</style>
+<style>
+#rot{display:none;position:fixed;inset:0;z-index:60;background:#0b0f12;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;font:500 18px/1.35 Rubik,system-ui,sans-serif}
+#rot svg{width:64px;height:64px;animation:rot 2s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:flex}}
+</style>
+<div id="rot" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/></svg><b>Tourne ton téléphone</b><span style="opacity:.75;font-size:15px">Bar Tuba se joue en vertical.</span></div>
+<div id="demo" hidden role="dialog" aria-label="Démo de Bar Tuba"><div class="dm-in"><div class="dm-top"><b>Bar Tuba en une minute</b><button class="dm-x" id="demoX" aria-label="Fermer la démo">✕</button></div><video controls playsinline preload="none" poster="demo.jpg"></video><p class="dm-err" hidden>La démo demande une connexion internet.</p></div></div>
+<div id="splash"><div class="bg"></div><img src="logo.jpg" alt="Bar Tuba, au port des Goudes"><div class="go"><div class="go-row"><button id="bEnter"><b>S’entraîner</b><small>le jeu</small></button><button id="bSvc"><b>Coup de main au bar</b><small>les recettes, en vrai</small></button></div><div class="go-row"><button id="bDemo" class="inst"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Voir la démo (1 min)</span></button><button id="bInstall" class="inst" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M5 17v2.5h14V17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Installer l’appli sur cet appareil</span></button></div><p id="iosTip" class="tip" hidden>Sur iPhone ou iPad : touche <b>Partager</b> <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="vertical-align:-3px"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5.5v11h13V10H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> en bas de Safari, puis <b>« Sur l’écran d’accueil »</b>.</p></div></div>
+<section id="svc" hidden aria-label="Coup de main au bar"><header class="sv-h"><button class="b" id="svcBack" hidden>◀ Recettes</button><h1 id="svcTitle">Coup de main au bar</h1><button class="b" id="svcGame">S’entraîner</button><button class="b" id="svcHome" aria-label="Accueil">⌂</button></header><div id="svcBody"></div></section>
+<div class="app" id="app">
+
+<style>
+.app{position:relative;height:100vh;height:100dvh;max-width:1280px;margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.hd{display:flex;align-items:center;gap:8px;padding:8px 12px 4px}
+.logo{font:30px/1 Yellowtail,cursive;margin:0;color:var(--wood);flex:none}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;padding:6px 9px;font-size:13px;min-height:36px}
+.seg button.on{background:var(--teal);color:#fff}
+.hd .sp{flex:1}
+.pts{text-align:right;font-size:11px;color:var(--mut);line-height:1.1;flex:none}
+.pts b{display:block;font-size:19px;color:var(--ink)}
+.ib{width:38px;min-height:38px;padding:0;font-weight:700}
+.seg button{white-space:nowrap}
+@media(max-width:520px){.hd{gap:6px;padding:6px 10px 2px}.logo{font-size:22px}.seg button{padding:5px 6px;font-size:12.5px}.pts span{display:none}.ib{width:36px}}
+@media(max-width:440px){.logo{display:none}}
+@media(max-width:360px){.seg button{padding:5px 4px;font-size:12px}.ib{width:34px}}
+</style>
+<header class="hd">
+ <button class="b ib" id="bHome" aria-label="Accueil" title="Accueil">⌂</button>
+ <h1 class="logo">Bar Tuba</h1>
+ <div class="seg" id="modes"><button class="on" data-m="apprenti">Apprenti</button><button data-m="barman">Barman</button><button data-m="rush">Coup de feu</button></div>
+ <span class="sp"></span>
+ <div class="pts"><span id="hudT">0 servi</span><b id="hudV">0</b></div>
+ <button class="b ib who" id="bWho" aria-label="Mon profil">?</button>
+ <button class="b ib" id="bMenu" aria-label="Menu">≡</button>
+</header>
+
+<style>
+.rl{display:flex;gap:8px;align-items:stretch;padding:4px 12px 6px}
+.rl select{flex:none;align-self:flex-start;height:42px;width:112px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 6px;font-size:13px;min-height:42px}
+.rin{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}.rin::-webkit-scrollbar{display:none}
+.tk{flex:none;max-width:250px;background:#fffdf7;color:#222;font:13px/1.25 "Courier Prime",monospace;padding:5px 8px 7px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:2px;animation:drop .3s ease-out;border-top:3px solid #b9c0c3}
+@keyframes drop{from{transform:translateY(-16px);opacity:0}}
+.tk h3{font-size:12px;margin:0;display:flex;justify-content:space-between;gap:10px;color:#666}
+.tk .its{display:flex;gap:4px;flex-wrap:wrap}
+.tk .it{border:1px solid #e6e0d2;background:none;padding:3px 6px;font:inherit;border-radius:4px;min-height:30px;text-align:left}
+.tk .it.act{background:#ffe680;border-color:#e9c400}
+.tk .it.done{text-decoration:line-through;opacity:.5}
+.tk .tm{height:3px;background:#e5e0d4}.tk .tm i{display:block;height:100%}
+.empty{font-size:13px;color:var(--mut);align-self:center}
+</style>
+<div class="rl"><select id="catSel" aria-label="Catégorie de boissons"></select><div class="rin" id="rail"></div></div>
+
+<style>
+.bd{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:0 12px;min-height:0}
+.stn{position:relative;border-radius:14px;overflow:hidden;background:#26292b url(poste.jpg) center 45%/cover;color:#fff;padding:8px}
+.stn::before{content:"";position:absolute;inset:0;background:rgba(16,18,19,.42)}
+.stn>*{position:relative}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.sw .seg{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.sw .seg button{color:#fff;min-height:34px;padding:4px 14px}
+.msg{font-size:12.5px;color:#ffe680;line-height:1.25;flex:1;text-align:right}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ct{background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:11px;padding:4px;text-align:center;color:#fff;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.ct.tg{border-color:var(--yel);background:rgba(255,210,31,.12)}
+.ct strong{font-size:12px;font-weight:500;opacity:.85}
+.ct svg{width:100%;height:clamp(86px,14vh,170px);display:block}
+.ct small{font-size:11.5px;opacity:.9;line-height:1.2;min-height:2.4em}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{flex:1;border:0;background:none;border-radius:9px;min-height:38px;font-size:14px}
+.tabs button.on{background:var(--ink);color:var(--card)}
+.pnw{min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;overscroll-behavior:contain}
+.pn{display:none}.pn.show{display:block}
+.left{display:contents}
+/* Tablette en vertical : bouteilles (ou machine) et gestes côte à côte */
+@media(min-width:700px) and (max-width:999px){
+ .pnw.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;background:none;border:0;padding:0;overflow:visible}
+ .pnw.two .pn.show{min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+ .pnw.two #pCafe{order:-1;margin:0;min-height:0;padding-top:clamp(110px,16vh,200px)}
+ .pnw.two #pAct .sx{flex-wrap:wrap;overflow:visible}
+}
+@media(min-width:1000px){
+ .bd{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px}
+ .left{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+ .tabs{display:none}
+ .pnw{display:contents}
+ .pn{display:block;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+ #pIng,#pCafe{grid-column:3;grid-row:1}#pAct{grid-column:2;grid-row:1}
+ .ws-bar #pCafe,.ws-cafe #pIng,#pFiche{display:none}
+ .left{grid-column:1;grid-row:1}
+ .ct svg{height:clamp(120px,22vh,220px)}
+ #pAct .sx,#pCafe .sx{flex-wrap:wrap;overflow:visible}
+}
+</style>
+<main class="bd ws-bar" id="bd">
+ <div class="left">
+  <section class="stn">
+   <div class="sw">
+    <div class="seg" id="sw"><button class="on" data-w="bar">Bar</button><button data-w="cafe">Café</button></div>
+    <p class="msg" id="msg">Touche un ticket, puis prépare la boisson.</p>
+   </div>
+   <div class="pair">
+    <button class="ct" id="cGlass"><strong>Verre</strong><svg id="svgG" viewBox="0 0 120 160"></svg><small id="iG">Choisis un verre</small></button>
+    <button class="ct tg" id="cTin"><strong>Shaker</strong><svg id="svgT" viewBox="0 0 120 160"></svg><small id="iT">Vide</small></button>
+   </div>
+  </section>
+  <section class="pn" id="pFicheD"></section>
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+ <div class="pnw" id="pnw">
+
+  <section class="pn show" id="pIng">
+   <style>
+   .jig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:6px 0 8px}
+   .jig .b{padding:2px;font-size:13px;min-height:38px}
+   .jig .jet{grid-column:span 2;background:var(--sea);color:#fff;border:0}
+   .hold{background:var(--sea);color:#fff;border:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+   .now{font-size:13px;color:var(--mut);margin:0}
+   .now b{color:var(--ink);font-size:14px}
+   .grp .b{min-height:36px;font-size:13px}
+   .ings{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:5px;margin-top:8px}
+   .ing{display:flex;align-items:center;gap:6px;font-size:13px;text-align:left;min-height:40px}
+   .ing i{width:9px;height:20px;border-radius:2px 2px 3px 3px;flex:none;border:1px solid rgba(0,0,0,.2)}
+   .ing.on{outline:3px solid var(--yel);outline-offset:-2px}
+   .ing{position:relative}
+   .ing[data-pc]{touch-action:none}
+   .bdg{position:absolute;top:-7px;right:-5px;min-width:24px;height:24px;border-radius:12px;background:var(--ko);color:#fff;font:700 13px/24px Rubik,sans-serif;text-align:center;font-style:normal;padding:0 6px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+   .pcb{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 8px}
+   .pcb .b{font-size:13px}
+   .ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-60%) scale(1.05);box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:.95}
+   .ct.drop{border-color:#7fe0d6!important;background:rgba(21,155,145,.35)!important}
+   </style>
+   <div id="pour"></div>
+   <div class="sx grp" id="grp"></div>
+   <div class="ings" id="ings"></div>
+  </section>
+
+  <section class="pn" id="pAct">
+   <style>
+   .gls .b{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 6px;min-width:62px;font-size:11.5px}
+   .gls svg{width:22px;height:28px}
+   .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+   .acts .b{font-size:13px;padding:4px}
+   .b.ice{background:light-dark(#e3f2fb,#1d3442);border-color:#9cc9e6}
+   .gars .b{font-size:12.5px;display:flex;align-items:center;gap:5px;min-height:38px}
+   .gars i{width:10px;height:10px;border-radius:50%}
+   </style>
+   <h2>Verre</h2><div class="sx gls" id="glasses"></div>
+   <div class="acts" id="acts"></div>
+   <h2>Garniture</h2><div class="sx gars" id="gars"></div>
+  </section>
+
+  <section class="pn" id="pCafe">
+   <style>
+   #pCafe{background:#f6f1ec url(cafe-fond.jpg) center top/cover no-repeat;color:#1c2124;padding-top:clamp(110px,22vh,220px)}
+   @media(max-width:999px){#pCafe{margin:-10px;padding-left:10px;padding-right:10px;padding-bottom:10px;border-radius:13px;min-height:calc(100% + 20px);padding-top:60px}}
+   #pCafe h2,#pCafe .st{color:#4a4f52}
+   #pCafe .b{background:rgba(255,255,255,.9);color:#1c2124;border-color:rgba(0,0,0,.12)}
+   #pCafe .b.on{background:var(--teal);color:#fff}
+   #pCafe .b.hold{background:var(--sea);color:#fff;border:0}
+   .cf{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+   .cf .wide{grid-column:1/3}
+   .st{font-size:13px;color:var(--mut);margin:8px 0 0}
+   .cups{margin-bottom:8px}
+   </style>
+   <h2>Tasse</h2><div class="sx gls cups" id="cups"></div>
+   <div class="cf">
+    <button class="b" id="bGrind">Moudre et tasser</button>
+    <button class="b hold" id="bExtr">Extraction (maintenir)</button>
+    <button class="b" id="bHot">Chauffer le lait</button>
+    <button class="b" id="bFoam">Faire mousser</button>
+    <button class="b hold wide" id="bMilk">Verser le pichet (maintenir)</button>
+   </div>
+   <p class="st" id="cfSt"></p>
+  </section>
+
+  <section class="pn" id="pFiche"></section>
+ </div>
+</main>
+
+<style>
+.ft{display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.ft .b{flex:none}
+.serve{flex:1;min-height:48px;background:var(--wood);color:#fff;border:0;font-weight:700;font-size:17px;border-radius:12px}
+</style>
+<footer class="ft"><button class="b" id="bTrash">Jeter</button><button class="serve" id="bServe">Servir</button></footer>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,12,13,.6);display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sheet{background:light-dark(#fff,#1c2226);color:var(--ink);width:min(720px,100%);max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sheet h2{font-size:22px;margin:0 0 6px;color:var(--ink)}
+.big{font-size:48px;font-weight:700;line-height:1}
+.ln{list-style:none;padding:0;margin:10px 0}
+.ln li{padding:6px 0 6px 26px;border-bottom:1px solid var(--line);position:relative;font-size:14.5px}
+.ln li::before{position:absolute;left:2px;top:6px;font-weight:700}
+.ln .y::before{content:"✓";color:var(--ok)}.ln .h::before{content:"~";color:#c58a00}.ln .n::before{content:"✗";color:var(--ko)}
+.fc h3{margin:0;font-size:18px}
+.fc .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.fc .meta div{background:var(--soft);border-radius:8px;padding:5px 7px;font-size:12px;color:var(--mut)}
+.fc .meta b{display:block;color:var(--ink);font-size:13px}
+.fc table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 8px}
+.fc td{padding:3px 0;border-bottom:1px solid var(--line)}.fc td:last-child{text-align:right;white-space:nowrap}
+.fc ol{padding-left:20px;margin:4px 0;font-size:13.5px}.fc ol li{margin:2px 0}
+.warn{font-size:12px;color:var(--mut);margin:6px 0 0}
+.cb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cb .b.p{background:var(--teal);color:#fff;border:0}
+.cr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.cr summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:8px;min-height:30px;align-items:center}
+.stars{color:#e0a800;font-weight:400}
+.hid{background:var(--soft);border-radius:10px;padding:12px;text-align:center;color:var(--mut);font-size:14px}
+.menu .b{width:100%;justify-content:flex-start;text-align:left;margin-bottom:6px;min-height:48px}
+/* Espace chef : formulaires */
+.fm label{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.fm .fl{font-size:13px;color:var(--mut);margin:12px 0 2px;font-weight:700}
+.fm .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fm select.fld{padding:0 8px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
+.chk label{display:flex!important;align-items:center;gap:6px;font-size:14px!important;color:var(--ink)!important;margin:0!important;min-height:36px}
+.chk input{width:20px;height:20px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 84px 64px 44px;gap:6px;align-items:center}
+.frow .fld{margin:4px 0}.fu{font-size:13px;color:var(--mut)}
+.prev{background:var(--soft);border-radius:10px;padding:10px 10px 10px 30px;font-size:13.5px;margin:4px 0}
+.fm .o-shake,.fm .o-strain,.fm .o-build,.fm .o-mix{display:none}
+.fm[data-m=shake] .o-shake,.fm[data-m=shake] .o-strain,.fm[data-m=stir] .o-strain,.fm[data-m=build] .o-build,.fm[data-m=shake] .o-mix,.fm[data-m=stir] .o-mix{display:revert}
+.fm[data-m=coffee] .o-nocoffee,.fm[data-m=coffee] .o-top{display:none}
+.swc{display:inline-block;width:12px;height:22px;border-radius:3px;border:1px solid rgba(0,0,0,.2);flex:none}
+/* Profils */
+.who{border-radius:50%!important;border:0!important;color:#fff;font-weight:700;font-size:16px;background:#5d676b}
+.pl .b{display:flex;align-items:center;gap:10px}
+.pl .b small{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+.pl .b.me{outline:3px solid var(--yel);outline-offset:-3px}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;font:700 15px/1 Rubik,sans-serif;font-style:normal;flex:none}
+.fld{display:block;width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:16px Rubik,sans-serif;background:var(--card);color:var(--ink);margin:8px 0}
+.fld:focus{outline:3px solid var(--yel);outline-offset:-1px}
+.perr{color:var(--ko);font-size:14px;margin:4px 0 0;min-height:1.2em}
+.stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.stg div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--mut)}
+.stg b{display:block;font-size:22px;color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:#e0a800}
+.rk{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.rk td,.rk th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}.rk th{font-size:12px;color:var(--mut);font-weight:500}
+.rk td:not(:nth-child(2)),.rk th:not(:nth-child(2)){text-align:center}
+.rk tr.me td{background:light-dark(#fff6cc,#3a3517)}
+.rk .nm{display:flex;align-items:center;gap:8px}
+.rk.tm td:first-child,.rk.tm th:first-child{text-align:left}.rk.tm td:nth-child(2),.rk.tm th:nth-child(2){text-align:center}
+.rk tr.pick{cursor:pointer}.rk tr.pick:hover td{background:light-dark(#f3efe6,#2a2a2a)}.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--teal);color:#fff;font-weight:500}
+.rgs{display:grid;gap:10px;margin:8px 0}.rg{display:grid;gap:4px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.rgt{display:flex;justify-content:space-between;gap:10px;font-size:14px}.rgt b{white-space:nowrap}.rg input{width:100%;accent-color:var(--teal)}.rg small{color:var(--mut);font-size:12px}.rg small i{font-style:normal;color:var(--teal)}
+@media (min-width:700px){.rgs{grid-template-columns:1fr 1fr}}
+/* Coup de main au bar */
+#svc{position:fixed;inset:0;z-index:30;overflow:auto;background:#2a2d2e;color:var(--ink);font-family:Rubik,system-ui,sans-serif;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#svc[hidden]{display:none}
+#svc::before{content:'';position:fixed;inset:-30px;z-index:-1;background:url(bar.jpg?v=2) center 60%/cover;filter:blur(5px) saturate(.95)}
+#svc::after{content:'';position:fixed;inset:0;z-index:-1;background:light-dark(rgba(244,241,234,.6),rgba(14,17,19,.66))}
+#svc{isolation:isolate}
+.sv-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--wood);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sv-h h1{flex:1;margin:0;font:400 28px Yellowtail,cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-h .b{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+#svcBody{max-width:1100px;margin:0 auto;padding:14px}
+.sv-top{position:sticky;top:62px;z-index:1;margin:0 -14px;padding:8px 14px 10px;background:light-dark(rgba(244,241,234,.82),rgba(14,17,19,.82));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sv-top .fld{font-size:19px;padding:14px 16px;margin:0 0 10px}
+.sv-cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.sv-cats .b{flex:none;white-space:nowrap;font-size:16px;min-height:46px}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sv-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:100px;cursor:pointer;color:var(--ink);font:inherit}
+.sv-tile b{font-size:21px}.sv-tile span{font-size:14px;color:var(--mut)}.sv-tile i{font-style:normal;font-size:12px;color:var(--teal);margin-top:auto}
+.sv-tile:active{transform:scale(.98)}.sv-none{font-size:18px;text-align:center;color:var(--mut);margin:40px 0}
+.b.big{font-size:18px;min-height:54px;padding:10px 20px}
+.sv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.sv-head h2{margin:0;font-size:34px}.sv-head p{margin:4px 0 0;color:var(--mut);font-size:17px}
+.sv-play{display:flex;gap:8px;flex-wrap:wrap}.b.playing{background:var(--ko);border-color:var(--ko);color:#fff}
+.sv-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.sv-badges span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:18px;font-weight:500}.sv-badges small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.sv-cols{display:grid;gap:14px}@media(min-width:800px){.sv-cols{grid-template-columns:minmax(260px,1fr) 1.6fr;align-items:start}}
+.sv-ing{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:19px}
+.sv-ing td{padding:10px 14px;border-bottom:1px solid var(--line)}.sv-ing td:last-child{text-align:right;font-weight:700;white-space:nowrap}.sv-ing small{color:var(--mut);font-size:13px}
+.sv-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;gap:8px}
+.sv-steps li{counter-increment:st;display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:20px;cursor:pointer;line-height:1.3}
+.sv-steps li::before{content:counter(st);flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:17px}
+.sv-steps li.ok{opacity:.5}.sv-steps li.ok::before{content:'✓';background:var(--ok);color:#fff}
+.sv-steps li.now{border-color:var(--yel);background:light-dark(#fff8d6,#3a3517)}
+.sv-one{max-width:820px;margin:0 auto;text-align:center}.sv-n{font-size:17px;color:var(--mut);margin:10px 0 6px}
+.sv-bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.sv-bar i{display:block;height:100%;background:var(--teal)}
+.sv-big{font-size:clamp(28px,5.2vw,46px);font-weight:700;line-height:1.25;margin:clamp(24px,7vh,70px) 0;min-height:3.8em;display:flex;align-items:center;justify-content:center}
+.sv-nav{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}.sv-nav .b{min-height:70px;font-size:19px}
+@media(max-width:560px){.sv-head h2{font-size:28px}.sv-h #svcGame{display:none}.sv-nav{grid-template-columns:1fr 1fr}.sv-nav .b:last-child{grid-column:1/-1}}
+.lk{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}
+</style>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmtN=n=>String(Math.round(n*100)/100).replace('.',',');
+/* ---------- Bouteilles et produits ---------- */
+const G=['Spiritueux','Liqueurs et apéritifs','Anisés','Jus et purées','Sirops et maison','Bulles et eaux','Frais'];
+const ING=[
+['gin_br','Gin Belle Rive',0,'#e6efec'],['gin','Gin',0,'#eef2f1'],['gin_fw','Gin fat-wash',0,'#eee3c1'],['vodka','Vodka Romanov',0,'#f1f3f5'],
+['tequila','Tequila',0,'#f2ead0'],['altos','Tequila Altos',0,'#efe3bd'],['rhum','Rhum blanc',0,'#f4f1ea'],['chartreuse','Chartreuse verte',0,'#7dbb3c'],
+['l_citron','Liqueur de citron',1,'#f2dc45'],['l_sureau','Liqueur de sureau',1,'#ede4ab'],['l_framb','Liqueur de framboise',1,'#b8164f'],['l_cafe','Liqueur de café',1,'#3a2213'],
+['cointreau','Cointreau',1,'#f5f0de'],['cedratine','Cédratine',1,'#cfe063'],['v_rouge','Vermouth rouge',1,'#6e1a1a'],['v_dry','Vermouth dry',1,'#ede6c4'],
+['aperol','Aperol',1,'#f26418'],['campari','Campari',1,'#c20f2b'],['fiorente','Fiorente',1,'#f2d066'],['italicus','Italicus',1,'#d5e5a0'],
+['amaretto','Amaretto',1,'#a95c19'],['ghia','Ghia sans alcool',1,'#a92d27'],
+['p51','Pastis 51',2,'#d9a11c'],['ricard','Ricard',2,'#d39a18'],['casanis','Casanis',2,'#d8a422'],['bardouin','Henri Bardouin',2,'#c98d1a'],['pernod','Pernod',2,'#a9c23a'],
+['pacific','Pacific sans alcool',2,'#d6b23a'],['r_plantes','Ricard plantes fraîches',2,'#b7c43a'],['r_citron','Ricard citron',2,'#e2c736'],['r_amande','Ricard amande',2,'#d9b46a'],
+['j_citron','Jus de citron',3,'#f5ee9e'],['j_cvert','Jus de citron vert',3,'#d6e69c'],['j_ananas','Jus d’ananas',3,'#f6cd43'],['p_passion','Purée de passion',3,'#ee9f18'],
+['j_yuzu','Jus de yuzu',3,'#f1df74'],['j_kala','Jus de kalamansi',3,'#efd067'],['j_pomme','Jus de pomme',3,'#e6bf63'],['j_poire','Jus de poire',3,'#e7db98'],['j_ging','Jus de gingembre',3,'#e5cf76'],
+['s_herbes','Sirop d’herbes de Provence',4,'#c5d39f'],['s_romarin','Sirop romarin-cardamome',4,'#c4cc9c'],['s_combawa','Sirop de combawa',4,'#d3dfa2'],['s_vanille','Sirop de vanille',4,'#e7d5b0'],
+['s_citron','Sirop de citron',4,'#f0df86'],['s_sucre','Sirop de sucre',4,'#f3f0e4'],['compotee','Compotée pêche-myrtille',4,'#86345f'],['spicy','Spicy sauce maison',4,'#df3718'],
+['huile','Huile d’olive',4,'#b2a028'],['oeuf','Blanc d’œuf',4,'#f6f3e9'],
+['tonic','Tonic Med Fever-Tree',5,'#edf5f5',1],['s_pamp','Soda pamplemousse',5,'#f5c4b0',1],['s_framb','Soda framboise-rhubarbe',5,'#ef97ad',1],
+['prosecco','Prosecco',5,'#f2e6b0',1],['pelle','San Pellegrino',5,'#ecf4f9',1],['eau','Eau fraîche (carafe)',5,'#e4f0f8'],
+['concombre','Rondelle de concombre',6,'#93c65f',0,'rondelle(s)'],['basilic','Feuille de basilic',6,'#3a8a36',0,'feuille(s)'],
+['cafe','Café',7,'#3a1d0d'],['lait_c','Lait chaud',7,'#f3e8d6'],['lait_m','Lait moussé',7,'#fbf6ec']
+].map(([id,n,g,c,f,pc])=>({id,n,g,c,f:!!f,pc}));
+const I={};ING.forEach(x=>I[x.id]=x);
+const isAn=k=>I[k]&&I[k].g===2;
+
+const GL={
+ highball:{n:'Highball',cap:330,o:'M30 18h60l-4 130h-52z',i:'M33 20h54l-3.7 125h-46.6z',t:20,b:145},
+ old:{n:'Old Fashioned',cap:300,o:'M20 66h80l-5 82h-70z',i:'M23 68h74l-4.6 77h-64.8z',t:68,b:145},
+ coupette:{n:'Coupette',cap:180,o:'M16 40h88c0 22-19 38-44 38s-44-16-44-38zM60 78v62M38 148h44',i:'M19 42h82c-1 19-18 33-41 33s-40-14-41-33z',t:42,b:75},
+ martini:{n:'Martini',cap:180,o:'M12 30h96l-48 56zM60 86v54M38 148h44',i:'M17 32h86l-43 51z',t:32,b:83},
+ vin:{n:'Grand verre à vin',cap:500,o:'M30 16h60c5 32 2 68-30 74-32-6-35-42-30-74zM60 90v50M34 148h52',i:'M33 18h54c4 30 1 63-27 69-28-6-31-39-27-69z',t:18,b:87},
+ pastis:{n:'Verre à pastis',cap:250,o:'M34 34h52l-6 114h-40z',i:'M37 36h46l-5.6 109h-34.8z',t:36,b:145},
+ t_esp:{n:'Tasse espresso',cap:90,o:'M38 100h44l-4 40h-36zM82 108c13 0 13 20-3 22M22 146h76',i:'M40 102h40l-3.6 36h-32.8z',t:102,b:138},
+ t_gde:{n:'Grande tasse',cap:220,o:'M28 78h64l-6 62h-52zM92 88c17 0 17 30-5 32M16 146h88',i:'M31 80h58l-5.5 58h-47z',t:80,b:138},
+ t_cap:{n:'Tasse cappuccino',cap:240,o:'M20 82h80c0 32-15 58-40 58s-40-26-40-58zM100 92c16 0 14 28-6 30M12 146h96',i:'M23 84h74c-1 29-15 53-37 53s-36-24-37-53z',t:84,b:137}
+};
+const GAR={concombre_romarin:'Concombre et romarin',basilic:'Feuille de basilic',passion:'Demi-passion ou framboises',romarin:'Branche de romarin',myrtilles:'Myrtilles',
+ pamplemousse:'Demi-rondelle de pamplemousse',zeste_citron:'Zeste de citron',citron_vert:'Rondelle de citron vert',orange:'Tranche d’orange',citron:'Tranche de citron',
+ olives:'Olives',grains_cafe:'Trois grains de café',poire:'Lamelle de poire',fruits_rouges:'Framboises et myrtilles',zeste_orange:'Zeste d’orange'};
+const GARC={concombre_romarin:'#7fbf55',basilic:'#2f8a35',passion:'#e9a21a',romarin:'#5b7d3a',myrtilles:'#3d3a7a',pamplemousse:'#f08a6c',zeste_citron:'#f3d93a',citron_vert:'#9ccf3e',orange:'#f39019',citron:'#f6dc3d',olives:'#6d8a2a',grains_cafe:'#3a2010',poire:'#d9d27a',fruits_rouges:'#c2185b',zeste_orange:'#f39019'};
+
+/* ---------- Recettes (manuel de formation, à valider par le chef barman) ---------- */
+const CATS={maison:'Carte maison',spritz:'Spritz',sans:'Sans alcool',anise:'Anisés',cafe:'Cafés',classique:'Classiques'};
+const R=[
+{id:'giono',n:'Giono',c:'maison',p:16,gl:['highball'],m:'shake',st:'double',ice:true,ings:{concombre:3,gin_br:40,l_citron:15,j_citron:20,s_herbes:10},top:{tonic:80},gar:'concombre_romarin',d:'Frais, végétal, méditerranéen'},
+{id:'olivia',n:'Olivia Sour',c:'maison',p:17,gl:['coupette'],m:'shake',dry:true,st:'double',ice:false,ings:{basilic:5,gin_br:45,l_sureau:20,s_citron:15,huile:2.5},gar:'basilic',d:'Floral, herbacé, acidulé'},
+{id:'madrague',n:'Madrague',c:'maison',p:16,gl:['old'],m:'shake',st:'simple',ice:true,ings:{vodka:40,l_framb:20,j_ananas:40,p_passion:20,j_citron:20},gar:'passion',d:'Fruité, exotique, acidulé'},
+{id:'provence',n:'Provence',c:'maison',p:16,gl:['coupette'],m:'shake',st:'double',ice:false,ings:{chartreuse:20,vodka:30,s_romarin:20,j_citron:25},gar:'romarin',d:'Puissant, aromatique, herbacé'},
+{id:'gyptis',n:'Gyptis',c:'maison',p:16,gl:['coupette'],m:'shake',st:'double',ice:false,ings:{gin_fw:45,v_dry:25,compotee:30},gar:'myrtilles',d:'Fruité, complexe, légèrement sec'},
+{id:'ilot',n:'Îlot',c:'maison',p:16,gl:['highball'],m:'build',stir:true,ice:true,ings:{v_rouge:30,tequila:30},top:{s_pamp:100},gar:'pamplemousse',d:'Pétillant, amer, fruité'},
+{id:'acrimene',n:'Acrimène',c:'maison',p:16,gl:['coupette'],m:'shake',st:'double',ice:false,ings:{gin:40,cedratine:20,j_yuzu:15,s_combawa:15,j_citron:10,j_kala:10},gar:'zeste_citron',d:'Agrumes, vif, parfumé'},
+{id:'spicy',n:'Spicy Margarita',c:'maison',p:17,gl:['old'],m:'shake',st:'simple',ice:true,salt:true,ings:{altos:50,cointreau:20,j_citron:25,spicy:2.5},gar:'citron_vert',d:'Acidulé, sec, pimenté'},
+{id:'espmart',n:'Espresso Martini',c:'maison',p:18,gl:['martini','coupette'],m:'shake',hard:true,st:'double',ice:false,ings:{vodka:40,cafe:30,l_cafe:20,s_vanille:10},gar:'grains_cafe',d:'Intense, gourmand, caféiné'},
+...[['aperol','Aperol','orange'],['campari','Campari','orange'],['fiorente','Fiorente','citron'],['italicus','Italicus','olives']].map(([k,n,g])=>(
+{id:'spritz_'+k,n:'Spritz '+n,c:'spritz',p:16,gl:['vin'],m:'build',stir:true,ice:true,ings:{prosecco:90,[k]:60},top:{pelle:30},gar:g,d:'Pétillant, doux-amer'})),
+{id:'jeff',n:'Jeff',c:'sans',p:14,gl:['highball'],m:'shake',st:'simple',ice:true,ings:{j_pomme:80,j_poire:60,s_vanille:10,j_ging:5},gar:'poire',d:'Doux, fruité, épicé'},
+{id:'sunset',n:'Sunset',c:'sans',p:14,gl:['highball'],m:'shake',st:'double',ice:true,ings:{compotee:30,ghia:40},top:{s_framb:100},gar:'fruits_rouges',d:'Fruité, pétillant, légèrement amer'},
+...[['p51',4],['ricard',4],['casanis',5],['bardouin',6],['pernod',4],['pacific',4],['r_plantes',5],['r_citron',5],['r_amande',5]].map(([k,p])=>(
+{id:'an_'+k,n:I[k].n,c:'anise',p,gl:['pastis'],m:'build',ice:'opt',ings:{[k]:20},top:{eau:100},gar:null,d:'Anisé, servi allongé d’eau fraîche'})),
+{id:'espresso',n:'Espresso',c:'cafe',gl:['t_esp'],m:'coffee',ice:false,ings:{cafe:30},gar:null,d:'Court et intense'},
+{id:'allonge',n:'Café allongé',c:'cafe',gl:['t_esp','t_gde'],m:'coffee',ice:false,ings:{cafe:90},gar:null,d:'Une extraction plus longue'},
+{id:'creme',n:'Café crème',c:'cafe',gl:['t_gde'],m:'coffee',ice:false,ings:{cafe:30,lait_c:90},gar:null,d:'Espresso et lait chaud'},
+{id:'cappu',n:'Cappuccino',c:'cafe',gl:['t_cap'],m:'coffee',ice:false,ings:{cafe:30,lait_m:120},gar:null,d:'Espresso et mousse de lait épaisse'},
+{id:'negroni',n:'Negroni',c:'classique',gl:['old'],m:'stir',st:'simple',ice:true,ings:{gin:30,campari:30,v_rouge:30},gar:'zeste_orange',d:'Amer, sec, en parts égales'},
+{id:'margarita',n:'Margarita',c:'classique',gl:['coupette'],m:'shake',st:'double',ice:false,salt:true,ings:{tequila:50,cointreau:20,j_cvert:15},gar:'citron_vert',d:'Acidulée et sèche'},
+{id:'amaretto',n:'Amaretto Sour',c:'classique',gl:['old'],m:'shake',dry:true,st:'simple',ice:true,ings:{amaretto:45,j_citron:30,s_sucre:15,oeuf:20},gar:'zeste_citron',d:'Amande, acidulé, mousseux'},
+{id:'daiquiri',n:'Daiquiri',c:'classique',gl:['coupette'],m:'shake',st:'double',ice:false,ings:{rhum:60,j_cvert:20,s_sucre:15},gar:'citron_vert',d:'Rhum, citron vert, sucre'}
+];
+const RB={};R.forEach(r=>RB[r.id]=r);
+
+const fmt=(k,ml)=>I[k].pc?`${ml} ${I[k].pc}`:`${fmtN(ml/10)} cl`;
+const list=o=>Object.entries(o).map(([k,v])=>`${I[k].n} ${fmt(k,v)}`).join(', ');
+function steps(r){
+ const s=[],gl=r.gl.map(x=>GL[x].n).join(' ou ');
+ s.push(`Prendre le verre : ${gl}${r.ice===false&&r.m!=='coffee'?' (bien froid)':''}`);
+ if(r.m==='coffee'){
+  s.push('Machine : « Moudre et tasser »');
+  s.push(`Extraction : ${fmt('cafe',r.ings.cafe)} de café, en maintenant le bouton`);
+  if(r.ings.lait_c){s.push('« Chauffer le lait » à la buse vapeur');s.push(`Verser ${fmt('lait_c',r.ings.lait_c)} de lait chaud`)}
+  if(r.ings.lait_m){s.push('« Faire mousser le lait » à la buse vapeur');s.push(`Verser ${fmt('lait_m',r.ings.lait_m)} de lait moussé`)}
+ }else if(r.m==='build'){
+  if(r.ice===true)s.push('Remplir le verre de glaçons (cible : verre)');
+  s.push(`Verser dans le verre : ${list(r.ings)}`);
+  if(r.top)s.push(`Compléter avec : ${list(r.top)}`);
+  if(r.ice==='opt')s.push('Glaçons au choix du client, toujours après l’eau');
+  if(r.stir)s.push('Remuer doucement dans le verre');
+ }else{
+  const cont=r.m==='stir'?'verre à mélange':'shaker';
+  const sol=Object.keys(r.ings).filter(k=>I[k].pc);
+  if(sol.length)s.push(`Dans le ${cont} : ${sol.map(k=>fmt(k,r.ings[k])).join(', ')}${r.ings.concombre?', puis écraser au pilon':''}`);
+  s.push(`Dans le ${cont} : ${list(Object.fromEntries(Object.entries(r.ings).filter(([k])=>!I[k].pc)))}`);
+  if(r.dry)s.push('Dry shake : shaker d’abord sans glace');
+  s.push(`Glaçons dans le ${cont}`);
+  s.push(r.m==='stir'?'Remuer 20 à 30 secondes':r.hard?'Hard shake énergique, 15 à 20 secondes':'Shaker 12 à 15 secondes');
+  if(r.ice)s.push('Glaçons frais dans le verre (cible : verre)');
+  s.push(r.st==='double'?'Double filtrer dans le verre':'Filtrer dans le verre');
+  if(r.top)s.push(`Compléter dans le verre : ${list(r.top)} (jamais au shaker)`);
+ }
+ if(r.salt)s.push('Au choix : bordure de sel');
+ if(r.gar)s.push(`Garniture : ${GAR[r.gar]}`);
+ s.push('Servir');
+ return s;
+}
+const techLabel=r=>r.m==='coffee'?'Machine':r.m==='build'?'Directement au verre':r.m==='stir'?'Remué, filtré':(r.dry?'Dry shake + ':'')+(r.hard?'Hard shake':'Shake')+(r.st==='double'?', double filtre':'');
+const iceLabel=r=>r.ice==='opt'?'Au choix':r.ice?'Glaçons dans le verre':'Sans glace au verre';
+
+const SHORT={highball:'Highball',old:'Old Fash.',coupette:'Coupette',martini:'Martini',vin:'Verre à vin',pastis:'Pastis',t_esp:'Espresso',t_gde:'Grande tasse',t_cap:'Cappuccino'};
+const CUPS=['t_esp','t_gde','t_cap'];
+
+/* ---------- État ---------- */
+/* ---------- Profils des joueurs (gardés sur cet appareil, dans le navigateur) ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hashTxt=t=>{let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const pinHash=c=>hashTxt('tuba:'+c).toString(36); /* protège entre collègues, ce n'est pas un coffre-fort */
+const avColor=n=>`hsl(${hashTxt(n.toLowerCase())%360} 45% 40%)`;
+const avHTML=n=>`<i class="av" style="background:${avColor(n)}">${esc(n.trim()[0].toUpperCase())}</i>`;
+let DB={v:1,list:[],last:null};try{const x=JSON.parse(localStorage.getItem('bartuba-profils')||'null');if(x&&Array.isArray(x.list))DB=x}catch(e){}
+const saveDB=()=>{try{localStorage.setItem('bartuba-profils',JSON.stringify(DB))}catch(e){}};
+let P=null;            /* joueur en cours ; null = invité */
+let best={},record=null;
+function makeProfile(name,code){
+ const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,pin:code?pinHash(code):null,since:Date.now(),seen:Date.now(),help:0,best:{},rec:{},errs:{},served:0,sum:0,rush:{games:0,best:null}};
+ /* Premier profil de l'appareil : il récupère les notes jouées avant l'arrivée des profils */
+ if(!DB.list.length){try{const ob=JSON.parse(localStorage.getItem('bartuba-best')||'{}'),orc=localStorage.getItem('bartuba-record');p.best=ob||{};if(orc!==null)p.rush.best=+orc;localStorage.removeItem('bartuba-best');localStorage.removeItem('bartuba-record')}catch(e){}}
+ DB.list.push(p);saveDB();return p;
+}
+function usePlayer(p){P=p;if(p){p.seen=Date.now();if(!p.cloud){DB.last=p.id;saveDB()}best=p.best;record=p.rush.best}else{best={};record=null}drawWho()}
+function drawWho(){const b=document.getElementById('bWho');if(!b)return;b.textContent=P?P.name.trim()[0].toUpperCase():'?';b.style.background=P?avColor(P.name):'';b.title=P?P.name:'Invité'}
+/* Les erreurs sont regroupées par famille pour les statistiques */
+function errKey(t){
+ if(/^Il manque/.test(t))return'Ingrédient oublié';
+ if(/au lieu de/.test(t))return'Dose à revoir';
+ if(/n’a rien à faire/.test(t))return'Ingrédient en trop';
+ if(/^Verre :/.test(t))return'Mauvais verre';
+ if(/^Garniture attendue|^Pas de garniture/.test(t))return'Garniture';
+ if(/^Il fallait des glaçons frais|^Pas de glaçons dans ce verre/.test(t))return'Glaçons dans le verre';
+ if(/^Fiche consultée/.test(t))return'Recette consultée en mode Barman';
+ return t;
+}
+function track(r,sc,L){
+ if(!best[r.id]||sc>best[r.id])best[r.id]=sc;
+ if(!P)return;
+ P.served++;P.sum+=sc;const x=P.rec[r.id]||(P.rec[r.id]={n:0,sum:0});x.n++;x.sum+=sc;
+ L.filter(l=>l[0]!=='y').forEach(([,t])=>{const k=errKey(t);P.errs[k]=(P.errs[k]||0)+1});
+ saveP();
+}
+const S={mode:'apprenti',cat:'all',tickets:[],act:null,glass:null,tin:null,tg:'tin',sel:null,grp:0,mach:{ready:false},pitch:null,pts:0,served:0,rush:null,hint:false,seq:1,ws:'bar',tab:'pIng',cnt:{}};
+const newTin=()=>({c:{},ice:false,shaken:false,dry:false,stirred:false,mud:false,weak:false});
+S.tin=newTin();
+const newGlass=t=>({t,c:{},via:{},ice:false,iceFirst:false,gar:null,salt:false,stirred:false,weak:false});
+const cont=()=>S.tg==='glass'?S.glass:S.tin;
+const say=t=>{$('#msg').textContent=t};
+const desk=()=>matchMedia('(min-width:1000px)').matches;
+const MID=matchMedia('(min-width:700px) and (max-width:999px)');
+
+
+/* ---------- Sons et voix (fichiers MP3 dans le dossier sons/) ---------- */
+const SON={b:true,v:true,a:true};try{Object.assign(SON,JSON.parse(localStorage.getItem('bartuba-son')||'{}'))}catch(e){}
+const saveSon=()=>{try{localStorage.setItem('bartuba-son',JSON.stringify(SON))}catch(e){}};
+const AU={};let vEl=null,aEl=null,lEl=null,unlocked=false;
+function au(n){if(!AU[n]){const a=new Audio('sons/'+n+'.mp3');a.preload='auto';a.addEventListener('error',()=>{a.dead=true});AU[n]=a}return AU[n]}
+function sfx(n,vol){if(!SON.b||!unlocked)return;const b=au(n);if(b.dead)return;const a=b.cloneNode();a.volume=vol??.9;a.play().catch(()=>{})}
+let vQ=null;
+function vPlay(n){const a=au(n);if(a.dead){if(/^v_cmd_/.test(n))return vPlay('v_rush_ticket_2');vQ=null;return}vEl=a;a.currentTime=0;const nx=()=>{if(vQ){const x=vQ;vQ=null;vPlay(x)}};a.onended=nx;a.onerror=nx;a.play().catch(nx)}
+function voice(n,delay){if(!SON.v||!unlocked)return;const go=()=>{if(!SON.v)return;if(vEl&&!vEl.paused&&!vEl.ended&&!vEl.error&&!vEl.dead){vQ=n;return}vPlay(n)};delay?setTimeout(go,delay):go()}
+const tip=(n,d)=>{if(S.mode==='apprenti')voice(n,d)};
+const pick=(...n)=>n[Math.floor(Math.random()*n.length)];
+function loopStart(n){loopStop();if(!SON.b||!unlocked||!n)return;const b=au(n);if(b.dead)return;lEl=b.cloneNode();lEl.loop=true;lEl.play().catch(()=>{})}
+function loopStop(){if(lEl){lEl.pause();lEl=null}}
+function amb(){
+ const n=S.mode==='rush'?'amb_coup_de_feu':'amb_bar_jour';
+ if(!SON.a||!unlocked||S.svc||S.home||S.demo){if(aEl){aEl.pause();aEl=null}return}
+ if(aEl&&aEl.dataset.n===n)return;if(aEl)aEl.pause();
+ const a=new Audio('sons/'+n+'.mp3');a.dataset.n=n;a.loop=true;a.volume=.22;aEl=a;a.play().catch(()=>{});
+}
+document.addEventListener('pointerdown',()=>{if(!unlocked){unlocked=true;amb()}},true);
+/* On quitte l'écran (autre appli, autre onglet) : le son se coupe et le coup de feu se met en pause */
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(aEl)aEl.pause();loopStop();if(vEl)vEl.pause();
+  if(S.rush&&timer){clearInterval(timer);timer=null;S.paused=1}}
+ else{if(aEl&&SON.a)aEl.play().catch(()=>{});
+  if(S.paused)open(`<h2>Pause</h2><p>Le coup de feu t’attend : il reste ${Math.floor(S.rush.left/60)} min ${String(S.rush.left%60).padStart(2,'0')}.</p><div class="cb"><button class="b p" data-x="close">Reprendre</button></div>`)}
+});
+const err=(t,v)=>{say(t);sfx('erreur',.6);if(v)voice(v)};
+/* Gianni salue, puis le client du premier ticket passe commande (avant, les sons étaient encore bloqués) */
+function hello(){if(S.hello)return;S.hello=1;voice('v_bienvenue');const r=actRec();if(r)voice('v_cmd_'+r.id)}
+
+/* ---------- Réglages du jeu (modifiables par le chef) ---------- */
+const REG_DEF={duree:5,patience:100,maxTickets:5,rythme:25,taille:3,parti:20,tolerance:12,fiche:15};
+/* [clé, titre, explication, min, max, pas, unité] */
+const REG_F=[
+ ['duree','Durée du coup de feu','',1,10,1,' min'],
+ ['patience','Patience des clients','100 % = normal. Plus haut, les clients attendent plus longtemps.',50,200,10,' %'],
+ ['maxTickets','Tickets en attente au maximum','Au-delà, aucun nouveau ticket ne tombe.',2,8,1,''],
+ ['rythme','Un nouveau ticket environ toutes les','Plus court = service plus chargé.',10,60,5,' s'],
+ ['taille','Boissons au maximum par ticket','',1,4,1,''],
+ ['parti','Points perdus quand un client part','',0,50,5,' pts'],
+ ['tolerance','Tolérance sur les doses','Écart accepté sans perdre de points (au moins 0,2 cl).',5,30,1,' %'],
+ ['fiche','Coût de la recette en mode Barman','Points retirés quand on regarde la recette.',0,50,5,' pts']];
+const REG={...REG_DEF};
+const regClean=d=>{const o={};REG_F.forEach(([k,,,mi,ma])=>{const v=Math.round(+(d||{})[k]);if(Number.isFinite(v))o[k]=Math.min(ma,Math.max(mi,v))});return o};
+
+/* ---------- Tickets ---------- */
+const pool=()=>R.filter(r=>S.cat==='all'||r.c===S.cat);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function addTicket(n,rid){
+ const p=pool(),items=[];
+ for(let i=0;i<n;i++)items.push({rid:rid||rnd(p).id,done:false,sc:null});
+ const t={id:S.seq++,table:Math.random()<.3?'Comptoir':'Table '+(1+Math.floor(Math.random()*24)),items,age:0,pat:Math.round((n*70+60)*REG.patience/100)};
+ S.tickets.push(t);
+ sfx('ticket_imprimante');voice(n>1&&S.mode==='rush'?pick('v_rush_ticket_1','v_rush_ticket_2'):'v_cmd_'+items[0].rid,900);
+ if(!S.act){S.act={t:t.id,i:0};autoWs()}
+ return t;
+}
+const actItem=()=>{if(!S.act)return null;const t=S.tickets.find(x=>x.id===S.act.t);return t?{t,it:t.items[S.act.i]}:null};
+const actRec=()=>{const a=actItem();return a?RB[a.it.rid]:null};
+function nextAct(){
+ for(const t of S.tickets){const i=t.items.findIndex(x=>!x.done);if(i>=0){S.act={t:t.id,i};autoWs();return}}
+ S.act=null;
+}
+function autoWs(){const r=actRec();if(r)setWs(r.c==='cafe'?'cafe':'bar',true)}
+
+/* ---------- Gestes ---------- */
+function pour(k,ml){
+ const c=cont();
+ if(!c){err('Choisis d’abord un verre.','v_err_verre');return false}
+ if(S.tg==='glass'){
+  if(!c.via[k])c.via[k]={m:'direct'};
+  if(k==='eau'&&c.ice&&Object.keys(c.c).some(isAn))c.iceFirst=true;
+ }
+ c.c[k]=Math.round(((c.c[k]||0)+ml)*100)/100;
+ if(k==='cafe'&&!S.mach.ready&&S.mach.cup!==c)c.weak=true;
+ return true;
+}
+function strain(type){
+ const t=S.tin;
+ if(!S.glass)return err('Choisis d’abord un verre.','v_err_verre');
+ if(!Object.keys(t.c).length)return err('Le shaker est vide.','v_err_shaker_vide');
+ const m=t.shaken?'shake':t.stirred?'stir':'none';
+ for(const k in t.c){S.glass.c[k]=(S.glass.c[k]||0)+t.c[k];S.glass.via[k]={m,dry:t.dry,st:type,mud:t.mud}}
+ if(t.weak)S.glass.weak=true;
+ S.tin=newTin();S.tg='glass';
+ sfx(type==='double'?'double_filtrer':'filtrer');if(m==='none')voice('v_err_filtre',500);
+ say(m==='none'?'Attention : filtré sans avoir shaké ni remué.':type==='double'?'Double filtration : passoire + tamis fin.':'Filtré à la passoire.');
+}
+const ACTS=[
+ ['Glaçons verre',()=>{if(!S.glass)return err('Choisis d’abord un verre.','v_err_verre');S.glass.ice=true;sfx('glacons_verre');say('Glaçons frais dans le verre.');const r=actRec();if(r&&r.ice===false&&r.m!=='coffee')tip('v_tip_sans_glace',700)},'ice'],
+ ['Glaçons shaker',()=>{S.tin.ice=true;sfx('glacons_shaker');say('Glaçons dans le shaker.')},'ice'],
+ ['Pilon',()=>{if(!S.tin.c.concombre&&!S.tin.c.basilic)return err('Rien à écraser dans le shaker.','v_err_pilon');S.tin.mud=true;sfx('pilon');say('Écrasé au pilon, sans réduire en purée.')}],
+ ['Dry shake',()=>{const t=S.tin;if(!Object.keys(t.c).length)return err('Le shaker est vide.','v_err_shaker_vide');if(t.ice)return err('Il y a déjà de la glace : un dry shake se fait sans glace.','v_err_dry_glace');t.dry=true;sfx('dry_shake');say('Dry shake : on émulsionne sans glace.')}],
+ ['Shaker',()=>{const t=S.tin;if(!Object.keys(t.c).length)return err('Le shaker est vide.','v_err_shaker_vide');if(!t.ice)return err('Mets des glaçons dans le shaker avant (ou fais un dry shake).','v_err_glace_shaker');t.shaken=true;const r=actRec();sfx(r&&r.hard?'hard_shake':'shake');
+   if(Object.keys(t.c).some(k=>I[k].f)){say('Aïe : une boisson gazeuse au shaker, ça perd ses bulles !');voice('v_err_gazeux',700)}else{say('Shaké 12 à 15 secondes, le shaker est givré.');if(r&&r.m==='stir')tip('v_tip_negroni',2600)}}],
+ ['Remuer shaker',()=>{const t=S.tin;if(!Object.keys(t.c).length)return err('Le verre à mélange est vide.','v_err_shaker_vide');if(!t.ice)return err('Mets des glaçons avant de remuer.','v_err_glace_shaker');t.stirred=true;sfx('remuer_shaker');say('Remué 20 à 30 secondes au verre à mélange.')}],
+ ['Filtrer',()=>strain('simple')],
+ ['Double filtrer',()=>strain('double')],
+ ['Remuer verre',()=>{if(!S.glass)return err('Choisis d’abord un verre.','v_err_verre');S.glass.stirred=true;sfx('remuer_verre');say('Remué doucement à la cuillère de bar.')}],
+ ['Bord de sel',()=>{if(!S.glass)return err('Choisis d’abord un verre.','v_err_verre');S.glass.salt=!S.glass.salt;if(S.glass.salt)sfx('sel_bord');say(S.glass.salt?'Bordure de sel faite.':'Bordure de sel retirée.')}],
+ ['Vider shaker',()=>{S.tin=newTin();sfx('vider_shaker');say('Shaker vidé et rincé.')}],
+ ['Recette',()=>{if(desk())return;S.tab='pFiche';drawTabs()}]
+];
+/* ---------- Évaluation ---------- */
+function evaluate(g,r){
+ const L=[];let pts=0;
+ if(r.gl.includes(g.t)){pts+=15;L.push(['y',`Bon verre : ${GL[g.t].n}`])}
+ else L.push(['n',`Verre : il fallait ${r.gl.map(x=>GL[x].n).join(' ou ')}, pas ${GL[g.t].n}`]);
+ const want={...r.ings,...(r.top||{})},keys=Object.keys(want);let dp=0;
+ keys.forEach(k=>{const w=want[k],h=g.c[k]||0,d=Math.abs(h-w),pc=I[k].pc;
+  const tl=REG.tolerance/100,ok=pc?d<=1:d<=Math.max(2,w*tl),near=pc?d<=2:d<=Math.max(5,w*tl*2.5);
+  if(!h)L.push(['n',`Il manque : ${I[k].n} (${fmt(k,w)})`]);
+  else if(ok){dp++;L.push(['y',`${I[k].n} : ${fmt(k,h)}`])}
+  else if(near){dp+=.5;L.push(['h',`${I[k].n} : ${fmt(k,h)} au lieu de ${fmt(k,w)}`])}
+  else L.push(['n',`${I[k].n} : ${fmt(k,h)} au lieu de ${fmt(k,w)}`]);
+ });
+ const extra=Object.keys(g.c).filter(k=>!(k in want)&&g.c[k]>0);
+ extra.forEach(k=>L.push(['n',`${I[k].n} n’a rien à faire dans ce verre`]));
+ pts+=Math.max(0,40*dp/keys.length-extra.length*8);
+ let tp=25;const T=[];
+ const base=Object.keys(r.ings),tops=Object.keys(r.top||{});
+ const v=base.map(k=>g.via[k]).filter(Boolean);
+ if(r.m==='shake'){
+  if(!v.length||v.some(x=>x.m!=='shake')){tp-=15;T.push(['n',v.some(x=>x.m==='stir')?'Ce cocktail se shake, il ne se remue pas':'Les ingrédients de base passent au shaker avec des glaçons'])}
+  else T.push(['y',r.hard?'Hard shake réussi':'Bien shaké']);
+  if(r.dry&&!v.some(x=>x.dry)){tp-=5;T.push(['n','Il fallait un dry shake (sans glace) avant, pour l’émulsion'])}
+  if(v.length&&r.st==='double'&&v.some(x=>x.st&&x.st!=='double')){tp-=5;T.push(['h','Double filtration attendue : passoire + tamis fin'])}
+  if(r.ings.concombre&&!v.some(x=>x.mud)){tp-=5;T.push(['h','Écrase le concombre au pilon dans le shaker'])}
+ }
+ if(r.m==='stir'){
+  if(!v.length||v.some(x=>x.m!=='stir')){tp-=15;T.push(['n',v.some(x=>x.m==='shake')?'Un Negroni se remue au verre à mélange : jamais au shaker':'Remue au verre à mélange avec des glaçons, puis filtre'])}
+  else T.push(['y','Bien remué au verre à mélange']);
+ }
+ if(r.m==='build'||r.m==='coffee'){
+  if(base.concat(tops).some(k=>g.via[k]&&g.via[k].m!=='direct')){tp-=12;T.push(['n','Ça se prépare directement dans le verre, sans shaker'])}
+  if(r.stir&&!g.stirred){tp-=5;T.push(['h','Remue doucement à la cuillère avant de servir'])}
+ }
+ tops.forEach(k=>{if(g.via[k]&&g.via[k].m!=='direct'){tp-=15;T.push(['n',`${I[k].n} est gazeux : il ne passe jamais au shaker, on complète dans le verre`])}});
+ if(g.weak){tp-=10;T.push(['n','Café passé sans recharger le porte-filtre : moudre et tasser avant chaque extraction'])}
+ if(r.c==='anise'&&g.iceFirst){tp-=5;T.push(['h','L’eau d’abord, les glaçons ensuite : sinon l’anis cristallise'])}
+ if(!T.length)T.push(['y','Technique correcte']);
+ pts+=Math.max(0,tp);L.push(...T);
+ if(r.ice==='opt')pts+=10;
+ else if(!!g.ice===r.ice){pts+=10;if(r.m!=='coffee')L.push(['y',r.ice?'Glaçons frais dans le verre':'Servi sans glace dans le verre'])}
+ else L.push(['n',r.ice?'Il fallait des glaçons frais dans le verre':'Pas de glaçons dans ce verre : la glace reste dans le shaker']);
+ if((g.gar||null)===(r.gar||null)){pts+=10;if(r.gar)L.push(['y',`Garniture : ${GAR[r.gar]}`])}
+ else L.push(['n',r.gar?`Garniture attendue : ${GAR[r.gar]}`:'Pas de garniture sur cette boisson']);
+ return{sc:Math.round(Math.min(100,pts)),L};
+}
+
+
+/* ---------- Service ---------- */
+function serve(){
+ const a=actItem();
+ if(!a)return say('Pas de commande en cours : touche un ticket.');
+ if(!S.glass)return err('Rien à servir : choisis un verre.','v_err_verre');
+ if(!Object.keys(S.glass.c).length)return err('Le verre est vide : prépare la boisson avant de servir.');
+ const r=RB[a.it.rid];let {sc,L}=evaluate(S.glass,r);
+ if(S.hint&&S.mode!=='apprenti'&&REG.fiche){sc=Math.max(0,sc-REG.fiche);L.push(['h',`Fiche consultée : ${REG.fiche} points de moins`])}
+ a.it.done=true;a.it.sc=sc;S.pts+=sc;S.served++;
+ track(r,sc,L);
+ if(a.t.items.every(x=>x.done))S.tickets=S.tickets.filter(x=>x!==a.t);
+ const lv=sc>=90?'parfait':sc>=70?'bien':sc>=40?'moyen':'rate';sfx('servir');setTimeout(()=>sfx('score_'+lv),450);
+ if(S.mode!=='rush')voice('v_res_'+lv+'_'+pick(1,2),1100);
+ resetStation();nextAct();S.hint=false;
+ if(S.mode==='rush'){say(`${r.n} servi : ${sc}/100`);draw();return}
+ showResult(r,sc,L);draw();
+}
+function resetStation(){S.glass=null;S.tin=newTin();S.tg='tin';S.pitch=null;S.mach.ready=false;S.mach.cup=null}
+
+/* ---------- Modes ---------- */
+let timer=null;
+function setMode(m){
+ S.mode=m;S.tickets=[];S.act=null;S.pts=0;S.served=0;S.hint=false;S.paused=0;S.ended=0;resetStation();
+ clearInterval(timer);timer=null;S.rush=null;
+ voice({apprenti:'v_mode_apprenti',barman:'v_mode_barman',rush:'v_mode_coup_de_feu'}[m]);amb();
+ if(m==='rush'){S.rush={left:REG.duree*60,next:2,duree:REG.duree};timer=setInterval(tick,1000);say(`Coup de feu : ${dureeTxt(REG.duree)}, les tickets tombent !`)}
+ else{addTicket(1);say(m==='apprenti'?'Suis la recette pas à pas.':'De mémoire ! La recette est cachée.')}
+ draw();
+}
+function tick(){
+ const T=S.rush;if(!T)return;
+ T.left--;T.next--;let ch=false;
+ if(T.next<=0&&S.tickets.length<REG.maxTickets){addTicket(1+Math.floor(Math.random()*REG.taille));T.next=REG.rythme+Math.floor(Math.random()*(REG.rythme*.6+1));ch=true}
+ if(T.left===30&&T.duree>1)voice('v_rush_30s');
+ for(const t of [...S.tickets]){t.age++;if(!t.warn&&t.age/t.pat>.75){t.warn=1;sfx('alerte_attente',.7);voice('v_rush_attente')}if(t.age>t.pat){S.tickets=S.tickets.filter(x=>x!==t);S.pts-=REG.parti;sfx('client_parti');voice('v_rush_parti',500);say(`${t.table} est parti sans être servi${REG.parti?` : −${REG.parti} points`:''}`);if(S.act&&S.act.t===t.id){S.act=null;nextAct()}ch=true}}
+ if(T.left<=0){clearInterval(timer);timer=null;endDuree=T.duree;S.rush=null;S.ended=1;sfx('fin_service');voice(S.served&&S.pts/S.served>=70?'v_fin_service_bon':'v_fin_service_dur',900);showEnd()}
+ drawTickets();drawHud();if(ch)drawFiche();
+}
+
+/* ---------- Dessin ---------- */
+function mixColor(c){
+ const ks=Object.keys(c).filter(k=>c[k]>0&&I[k].g!==6);
+ if(!ks.length)return null;
+ if(ks.some(isAn)&&c.eau)return'rgb(234,212,138)';
+ let r=0,g=0,b=0,t=0;
+ ks.forEach(k=>{const h=I[k].c,w=c[k];r+=parseInt(h.slice(1,3),16)*w;g+=parseInt(h.slice(3,5),16)*w;b+=parseInt(h.slice(5,7),16)*w;t+=w});
+ return`rgb(${r/t|0},${g/t|0},${b/t|0})`;
+}
+const vol=c=>Object.entries(c).reduce((s,[k,v])=>s+(I[k].pc?0:v),0);
+const garColor=k=>GARC[k]||'#ccc';
+function glassSVG(g){
+ if(!g)return'<text x="60" y="88" text-anchor="middle" fill="#fff" opacity=".55" font-size="12">aucun verre</text>';
+ const d=GL[g.t],V=vol(g.c),f=Math.min(1,V/d.cap),y=d.b-f*(d.b-d.t),col=mixColor(g.c);
+ let s=`<defs><clipPath id="cg"><path d="${d.i}"/></clipPath><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs><g clip-path="url(#cg)">`;
+ if(col)s+=`<rect x="0" y="${y}" width="120" height="${160-y}" fill="${col}" opacity=".92"/>`;
+ if(g.c.lait_m)s+=`<rect x="0" y="${y}" width="120" height="${Math.min(14,(d.b-y)*.4)}" fill="#fbf6ec"/>`;
+ if(g.c.cafe&&!g.c.lait_c&&!g.c.lait_m)s+=`<rect x="0" y="${y}" width="120" height="3" fill="#c8894a"/>`;
+ if(g.ice)for(let i=0;i<5;i++){const x=34+(i%3)*18,yy=Math.min(d.t+8+Math.floor(i/3)*20+(i%2)*4,d.b-18);s+=`<rect x="${x}" y="${yy}" width="16" height="15" rx="3" fill="#fff" opacity=".55" stroke="#dff3ff" transform="rotate(${i*13-15} ${x+8} ${yy+7})"/>`}
+ ['concombre','basilic'].forEach((k,j)=>{for(let i=0;i<(g.c[k]||0);i++)s+=`<ellipse cx="${44+i*8}" cy="${d.b-6-j*6}" rx="5" ry="2.5" fill="${I[k].c}"/>`});
+ s+=`<rect x="0" y="0" width="120" height="160" fill="url(#gs)"/></g><path d="${d.o}" fill="none" stroke="#e8f2f6" stroke-width="2.2" stroke-linejoin="round"/>`;
+ if(g.salt){const m=d.o.match(/^M([\d.]+) ([\d.]+)h([\d.]+)/);s+=`<path d="M${m[1]} ${m[2]}h${m[3]}" stroke="#fff" stroke-width="4" stroke-dasharray="2 2"/>`}
+ if(g.gar)s+=`<circle cx="90" cy="${d.t-2}" r="8" fill="${garColor(g.gar)}" stroke="#fff" stroke-width="1.5"/>`;
+ return s;
+}
+function tinSVG(t){
+ const V=vol(t.c),f=Math.min(1,V/400),y=148-f*120,col=mixColor(t.c);
+ let s=`<defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8c9396"/><stop offset=".3" stop-color="#eef1f2"/><stop offset=".55" stop-color="#b7bec1"/><stop offset="1" stop-color="#6f7679"/></linearGradient><clipPath id="ct"><path d="M38 24h44l8 124H30z"/></clipPath></defs><path d="M36 20h48l9 130H27z" fill="url(#mt)"/><g clip-path="url(#ct)" opacity=".85">`;
+ if(col)s+=`<rect x="0" y="${y}" width="120" height="${160-y}" fill="${col}"/>`;
+ ['concombre','basilic'].forEach((k,j)=>{for(let i=0;i<(t.c[k]||0);i++)s+=`<ellipse cx="${46+i*7}" cy="${142-j*7}" rx="5" ry="2.5" fill="${I[k].c}"/>`});
+ if(t.ice)for(let i=0;i<6;i++)s+=`<rect x="${40+(i%3)*14}" y="${112-Math.floor(i/3)*16}" width="12" height="12" rx="3" fill="#fff" opacity=".7"/>`;
+ s+=`</g>`;
+ if(t.shaken||t.stirred)s+=`<path d="M36 20h48l9 130H27z" fill="#fff" opacity=".22"/>`;
+ return s+`<path d="M36 20h48l9 130H27z" fill="none" stroke="#dfe4e6" stroke-width="1.5"/><ellipse cx="60" cy="20" rx="24" ry="4" fill="#cfd5d8"/>`;
+}
+function contInfo(c,isTin){
+ const ks=Object.keys(c.c),V=vol(c.c),tags=[];
+ if(c.ice)tags.push('glaçons');
+ if(isTin){if(c.mud)tags.push('pilé');if(c.dry)tags.push('dry shake');if(c.shaken)tags.push('shaké');if(c.stirred)tags.push('remué')}
+ else{if(c.stirred)tags.push('remué');if(c.salt)tags.push('sel');if(c.gar)tags.push(GAR[c.gar])}
+ const pcs=ks.filter(k=>I[k].pc).map(k=>`${c.c[k]} ${I[k].pc}`);
+ return(ks.length?[V?`${fmtN(V/10)} cl`:'',...pcs].filter(Boolean).join(', '):'vide')+(tags.length?' · '+tags.join(', '):'');
+}
+const glassBtn=(k,on)=>`<button class="b${on?' on':''}" data-gl="${k}"><svg viewBox="0 0 120 160"><path d="${GL[k].o}" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>${SHORT[k]}</button>`;
+function drawStation(){
+ $('#svgG').innerHTML=glassSVG(S.glass);$('#svgT').innerHTML=tinSVG(S.tin);
+ $('#iG').textContent=S.glass?GL[S.glass.t].n+' · '+contInfo(S.glass):'Choisis un verre';
+ $('#iT').textContent=contInfo(S.tin,true);
+ $('#cGlass').classList.toggle('tg',S.tg==='glass');$('#cTin').classList.toggle('tg',S.tg==='tin');
+ const gt=S.glass&&S.glass.t;
+ $('#glasses').innerHTML=Object.keys(GL).map(k=>glassBtn(k,gt===k)).join('');
+ $('#cups').innerHTML=CUPS.map(k=>glassBtn(k,gt===k)).join('');
+ $('#gars').innerHTML=[['','Aucune'],...Object.entries(GAR)].map(([k,n])=>`<button class="b${S.glass&&(S.glass.gar||'')===k?' on':''}" data-ga="${k}">${k?`<i style="background:${garColor(k)}"></i>`:''}${n}</button>`).join('');
+ $('#cfSt').textContent=(S.mach.ready?'Porte-filtre chargé et tassé':S.mach.cup&&S.mach.cup===cont()?'Porte-filtre utilisé pour cette tasse (tu peux compléter)':'Porte-filtre vide')+' · '+(S.pitch==='c'?'pichet : lait chaud':S.pitch==='m'?'pichet : lait moussé':'pichet vide')+' · verse dans : '+(S.tg==='glass'?'la tasse':'le shaker');
+ drawPour();requestAnimationFrame(updAll);
+}
+function drawPour(){
+ const k=S.sel,el=$('#pour'),where=S.tg==='glass'?'le verre':'le shaker';
+ if(!k){el.innerHTML=`<p class="now">Prends une bouteille ci-dessous · on verse dans <b>${where}</b></p>`;return}
+ const x=I[k];
+ if(x.pc){const n=S.cnt[k]||0;el.innerHTML=`<p class="now"><b>${x.n}</b> : ${n?`<b>${n}</b> prête${n>1?'s':''}`:'touche la touche pour compter'} · glisse-la sur le verre ou le shaker</p><div class="pcb"><button class="b" data-put="tin"${n?'':' disabled'}>Mettre dans le shaker</button><button class="b" data-put="glass"${n?'':' disabled'}>Mettre dans le verre</button><button class="b" data-put="0">Remettre à 0</button><button class="b" data-put="1">+1</button></div>`;return}
+ const j=[2.5,5,10,15,20,25,30,40,45,50].map(n=>`<button class="b" data-j="${n}">${fmtN(n/10)}</button>`).join('')+'<button class="b jet" id="bJet">Jet</button>';
+ el.innerHTML=`<p class="now"><b>${x.n}</b> → ${where}${x.pc?'':' · doseur en cl, jet = maintenir'}</p><div class="jig">${j}</div>`;
+}
+function drawShelf(){
+ $('#grp').innerHTML=G.map((n,i)=>`<button class="b${S.grp===i?' on':''}" data-g="${i}">${n}</button>`).join('');
+ requestAnimationFrame(updAll);
+ $('#ings').innerHTML=ING.filter(x=>x.g===S.grp).map(x=>`<button class="b ing${S.sel===x.id?' on':''}" data-i="${x.id}"${x.pc?' data-pc="1"':''}><i style="background:${x.c}"></i>${x.n}${x.pc&&S.cnt[x.id]?`<em class="bdg">${S.cnt[x.id]}</em>`:''}</button>`).join('');
+}
+function drawTickets(){
+ const el=$('#rail');
+ if(!S.tickets.length){el.innerHTML=`<p class="empty">${S.mode==='rush'?'Le prochain ticket arrive…':'Plus de ticket.'}</p>`;return}
+ el.innerHTML=S.tickets.map(t=>`<div class="tk"><h3><span>${t.table}</span><span>#${t.id}</span></h3><div class="its">${t.items.map((it,i)=>`<button class="it${S.act&&S.act.t===t.id&&S.act.i===i?' act':''}${it.done?' done':''}" data-t="${t.id}" data-n="${i}">${RB[it.rid].n}${it.done?` · ${it.sc}`:''}</button>`).join('')}</div>${S.mode==='rush'?`<div class="tm"><i style="width:${Math.max(0,100-t.age/t.pat*100)}%;background:${t.age/t.pat>.75?'#c2362b':'#159b91'}"></i></div>`:''}</div>`).join('');
+}
+function drawCats(){$('#catSel').innerHTML=[['all','Toutes'],...Object.entries(CATS)].map(([k,n])=>`<option value="${k}"${S.cat===k?' selected':''}>${n}</option>`).join('')}
+function drawHud(){
+ $('#hudV').textContent=S.pts;
+ $('#hudT').textContent=S.rush?`${Math.floor(S.rush.left/60)}:${String(S.rush.left%60).padStart(2,'0')} · ${S.served} servis`:`${S.served} servi${S.served>1?'s':''}`;
+ document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+}
+function ficheHTML(r,full){
+ const ings={...r.ings,...(r.top||{})};
+ return`<div class="fc"><h3>${r.n}${r.p?` · ${r.p} €`:''}</h3><p class="warn" style="margin:2px 0 0">${r.d}</p>
+ <div class="meta"><div>Verre<b>${r.gl.map(x=>GL[x].n).join(' / ')}</b></div><div>Technique<b>${techLabel(r)}</b></div><div>Glace<b>${iceLabel(r)}</b></div></div>
+ ${full?`<table>${Object.entries(ings).map(([k,v])=>`<tr><td>${I[k].n}${r.top&&k in r.top?' (pour compléter)':''}</td><td>${fmt(k,v)}</td></tr>`).join('')}</table><ol>${steps(r).map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+ <p class="warn">${r.c==='classique'?'Recette classique internationale.':'Dosages du manuel de formation : à valider par le chef barman.'}</p></div>`;
+}
+function drawFiche(){
+ const r=actRec();let h;
+ if(!r)h='<h2>Recette</h2><p class="warn">Touche un ticket pour voir la commande.</p>';
+ else{const show=S.mode==='apprenti'||S.hint;h=`${ficheHTML(r,show)}${show?'':`<div class="hid">Recette cachée : prépare de mémoire.<div class="cb" style="justify-content:center"><button class="b" data-hint="1">Voir la recette${REG.fiche?` (−${REG.fiche} points)`:''}</button></div></div>`}`}
+ $('#pFiche').innerHTML=h;$('#pFicheD').innerHTML=h;
+}
+function drawTabs(){
+ const mid=MID.matches,main=S.ws==='cafe'?'pCafe':'pIng';
+ const T=mid?[[main,S.ws==='cafe'?'Machine et gestes':'Bouteilles et gestes'],['pFiche','Recette']]
+  :S.ws==='cafe'?[['pCafe','Machine'],['pAct','Gestes'],['pFiche','Recette']]:[['pIng','Bouteilles'],['pAct','Gestes'],['pFiche','Recette']];
+ if(mid&&S.tab==='pAct')S.tab=main;
+ if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
+ $('#tabs').innerHTML=T.map(([id,n])=>`<button class="${S.tab===id?'on':''}" data-p="${id}">${n}</button>`).join('');
+ const two=mid&&S.tab!=='pFiche';$('#pnw').classList.toggle('two',two);
+ document.querySelectorAll('#pnw .pn').forEach(p=>p.classList.toggle('show',p.id===S.tab||(two&&p.id==='pAct')));requestAnimationFrame(updAll);
+ $('#bd').className='bd ws-'+S.ws;
+ document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.w===S.ws));
+}
+function setWs(w,quiet){
+ if(S.ws===w)return;S.ws=w;
+ S.tab=w==='cafe'?'pCafe':'pIng';
+ if(w==='cafe'&&S.glass&&CUPS.includes(S.glass.t))S.tg='glass';
+ drawTabs();drawStation();
+ if(!quiet){say(w==='cafe'?'Machine à café.':'Retour au bar.');sfx('ui_onglet');voice(w==='cafe'?'v_cafe':'v_bar')}
+}
+function draw(){drawHud();drawCats();drawTickets();drawFiche();drawTabs();drawStation();drawShelf();requestAnimationFrame(updAll)}
+
+/* ---------- Fenêtres ---------- */
+const ov=$('#ov'),sheet=$('#sheet');
+const open=h=>{sheet.innerHTML=h;ov.classList.add('show');sheet.scrollTop=0};
+const close=()=>{if(S.pick||S.edit)return;ov.classList.remove('show');
+ if(S.paused){S.paused=0;if(S.rush&&!timer){timer=setInterval(tick,1000);say('C’est reparti !')}}
+ if(S.ended){S.ended=0;setMode('apprenti')}};
+function showResult(r,sc,L){
+ const v=sc>=90?'Parfait, digne du Tuba.':sc>=70?'Bien joué, encore quelques détails.':sc>=40?'On y est presque, relis la recette.':'À refaire : suis la recette pas à pas.';
+ open(`<h2>${r.n}</h2><div class="big">${sc}<span style="font-size:20px">/100</span></div><p>${v}</p><ul class="ln">${L.map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ul>
+ <div class="cb"><button class="b p" data-x="next">Ticket suivant</button><button class="b" data-x="again" data-r="${r.id}">Refaire</button><button class="b" data-x="close">Fermer</button></div>`);
+}
+let endDuree=5;
+const dureeTxt=m=>m+' minute'+(m>1?'s':'');
+function showEnd(){
+ const neuf=S.served>0&&(record===null||S.pts>record),avant=record;
+ if(neuf)record=S.pts;
+ if(P){P.rush.games++;if(neuf)P.rush.best=record;saveP()}
+ const rec=neuf?`<p style="font-weight:700;color:var(--ok)">Nouveau record !${avant!==null?` (avant : ${avant} points)`:''}</p>`:record!==null?`<p class="warn">Ton record : ${record} points</p>`:'';
+ open(`<h2>Fin du coup de feu</h2><div class="big">${S.pts}<span style="font-size:20px"> points</span></div><p>${S.served} boisson${S.served>1?'s':''} servie${S.served>1?'s':''} en ${dureeTxt(endDuree)}.</p>${rec}<div class="cb"><button class="b p" data-x="rush">Rejouer</button><button class="b" data-x="close">Revenir en Apprenti</button></div>`)}
+const nst=s=>s>=90?3:s>=70?2:s>=40?1:0;
+const stars=s=>'★'.repeat(nst(s))+'☆'.repeat(3-nst(s));
+function showCarnet(){
+ open(`<h2>Carnet de recettes</h2><p class="warn">${P?`Les meilleures notes de ${esc(P.name)}.`:'Tu joues en invité : tes notes ne seront pas gardées.'}</p>${Object.entries(CATS).map(([c,n])=>`<h3 style="margin:14px 0 2px;font-size:15px">${n}</h3>${R.filter(r=>r.c===c).map(r=>`<details class="cr"><summary><span>${r.n}</span><span class="stars">${best[r.id]!=null?stars(best[r.id])+' '+best[r.id]:'à découvrir'}</span></summary>${ficheHTML(r,true)}<div class="cb"><button class="b p" data-x="again" data-r="${r.id}">S’entraîner</button></div></details>`).join('')}`).join('')}<div class="cb"><button class="b" data-x="close">Fermer</button></div>`);
+}
+const mastered=p=>{const n=Object.values(p.best).filter(v=>v>=90).length;return`${n} recette${n>1?'s':''} maîtrisée${n>1?'s':''}`};
+function showWho(){
+ S.pick=1;
+ const me=ACC&&ACC.p;
+ if(!DB.list.length&&!me)return showNew();
+ const L=[...DB.list].sort((a,b)=>(b.seen||0)-(a.seen||0));
+ open(`<h2>Qui joue ?</h2>${me?`<p class="warn">Compte en ligne</p><div class="menu pl" style="margin-top:6px"><button class="b me" data-x="who-cloud">${avHTML(me.name)}<span>${esc(me.name)}${me.role==='chef'?' · chef':''}</span><small>${online()?'Continuer':'Reconnecte-toi'}</small></button></div>`:''}
+ ${L.length?`<p class="warn" style="margin-top:12px">${me?'Profils de cet appareil':'Touche ton prénom pour retrouver ta progression.'}</p><div class="menu pl" style="margin-top:6px">${L.map(p=>`<button class="b${!me&&p.id===DB.last?' me':''}" data-x="who-pick" data-id="${p.id}">${avHTML(p.name)}<span>${esc(p.name)}${p.pin?' 🔒':''}</span><small>${mastered(p)}</small></button>`).join('')}</div>`:''}
+ <div class="cb"><button class="b p" data-x="who-login">${me?'Autre compte':'Se connecter'}</button><button class="b" data-x="who-new">+ Nouveau joueur</button><button class="b" data-x="who-guest">Jouer en invité</button></div>`);
+}
+/* Nouveau joueur : compte en ligne (prénom + mot de passe), sa progression le suit sur tous les appareils */
+function showNew(msg,name){
+ S.pick=1;const up=S.upg&&DB.list.find(q=>q.id===S.upg);
+ open(`<h2>${up?'Passer en compte en ligne':'Nouveau joueur'}</h2><input class="fld" id="pName" maxlength="20" autocomplete="username" placeholder="Ton prénom" value="${esc(name||(up?up.name:''))}" aria-label="Ton prénom">
+ <input class="fld" id="pPw" type="password" maxlength="72" autocomplete="new-password" placeholder="Mot de passe (6 caractères ou plus)" aria-label="Mot de passe, 6 caractères ou plus">
+ <input class="fld" id="pPw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Répète le mot de passe" aria-label="Répète le mot de passe">
+ <p class="warn">${up?`La progression de <b>${esc(up.name)}</b> passe dans le compte, puis le profil de cet appareil est retiré.`:'Avec un compte, tu retrouves ta progression sur n’importe quel téléphone ou tablette, et tu entres au classement de l’équipe.'} Retiens bien ton mot de passe.</p><p class="perr" id="pErr">${esc(msg||'')}</p>
+ <div class="cb"><button class="b p" data-x="who-signup">Créer mon compte</button>${up?'':'<button class="b" data-x="who-login">J’ai déjà un compte</button>'}${up?'<button class="b" data-x="who-unupg">Retour</button>':DB.list.length||ACC?'<button class="b" data-x="who-back">Retour</button>':''}</div>
+ ${up?'':'<p class="warn" style="margin-top:12px">Pas d’internet, ou juste pour essayer ? <button class="lk" data-x="who-local">Créer un profil sur cet appareil seulement</button> ou <button class="lk" data-x="who-guest">jouer en invité</button>.</p>'}`);
+ setTimeout(()=>{const f=$(up?'#pPw':'#pName');if(f&&desk())f.focus()},60);
+}
+function showLogin(msg,name){
+ S.pick=1;
+ open(`<h2>Se connecter</h2><input class="fld" id="pName" maxlength="20" autocomplete="username" placeholder="Ton prénom" value="${esc(name||'')}" aria-label="Ton prénom">
+ <input class="fld" id="pPw" type="password" maxlength="72" autocomplete="current-password" placeholder="Ton mot de passe" aria-label="Ton mot de passe"><p class="perr" id="pErr">${esc(msg||'')}</p>
+ <div class="cb"><button class="b p" data-x="who-signin">Se connecter</button><button class="b" data-x="who-new">Créer un compte</button><button class="b" data-x="who-back">Retour</button></div>
+ <p class="warn" style="margin-top:12px"><button class="lk" data-x="who-lost">Mot de passe oublié ?</button></p>`);
+ setTimeout(()=>{const f=$(name?'#pPw':'#pName');if(f&&desk())f.focus()},60);
+}
+function showLost(){
+ open(`<h2>Mot de passe oublié</h2><p>Personne ne peut lire ton mot de passe, mais le chef peut t’en donner un provisoire : il le fait depuis l’Espace chef, dans « L’équipe ». À ta prochaine connexion, tu choisiras ton nouveau mot de passe.</p><div class="cb"><button class="b p" data-x="who-login">Retour</button></div>`);
+}
+/* Nouveau mot de passe : obligatoire après un mot de passe provisoire, ou depuis le profil */
+function showPw(forced,msg){
+ S.pick=forced?1:0;S.pwForced=forced;
+ open(`<h2>${forced?'Choisis ton mot de passe':'Changer mon mot de passe'}</h2>${forced?`<p>Le chef t’a donné un mot de passe provisoire. Choisis maintenant le tien, que toi seul connais.</p>`:''}
+ <input class="fld" id="pPw" type="password" maxlength="72" autocomplete="new-password" placeholder="Nouveau mot de passe (6 caractères ou plus)" aria-label="Nouveau mot de passe, 6 caractères ou plus">
+ <input class="fld" id="pPw2" type="password" maxlength="72" autocomplete="new-password" placeholder="Répète le mot de passe" aria-label="Répète le mot de passe"><p class="perr" id="pErr">${esc(msg||'')}</p>
+ <div class="cb"><button class="b p" data-x="who-pw">Enregistrer</button>${forced?'':'<button class="b" data-x="profil">Retour</button>'}</div>`);
+ setTimeout(()=>{const f=$('#pPw');if(f&&desk())f.focus()},60);
+}
+async function changePw(){
+ if(S.busy)return;const pw=$('#pPw').value,pw2=$('#pPw2').value,forced=S.pwForced;
+ if(pw.length<6)return showPw(forced,'Le mot de passe doit faire au moins 6 caractères.');
+ if(pw!==pw2)return showPw(forced,'Les deux mots de passe ne sont pas pareils.');
+ S.busy=1;$('#pErr').style.color='var(--mut)';$('#pErr').textContent='Enregistrement…';sheet.querySelectorAll('.cb .b').forEach(b=>b.disabled=true);
+ try{await api('/auth/v1/user',{method:'PUT',body:{password:pw}});await api('/rest/v1/rpc/mdp_change',{method:'POST',body:{}}).catch(()=>{});
+  ACC.p.mdp=false;saveAcc();S.busy=0;
+  if(forced){choose(ACC.p);say(`Mot de passe enregistré. Bonjour ${ACC.p.name} !`)}else{showProfile();say('Mot de passe changé.')}}
+ catch(e){S.busy=0;sfx('erreur',.6);showPw(forced,frErr(e))}
+}
+function showPin(p,msg){
+ S.pick=1;
+ open(`<h2>${avHTML(p.name)} ${esc(p.name)}</h2><input class="fld" id="pCode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Ton code à 4 chiffres" aria-label="Ton code à 4 chiffres"><p class="perr" id="pErr">${esc(msg||'')}</p>
+ <div class="cb"><button class="b p" data-x="who-ok" data-id="${p.id}">Valider</button><button class="b" data-x="who-back">Retour</button><button class="b" data-x="who-forgot" data-id="${p.id}">Code oublié ?</button></div>`);
+ setTimeout(()=>{const f=$('#pCode');if(f)f.focus()},60);
+}
+function showForgot(p){
+ open(`<h2>Code oublié</h2><p>Le code ne peut pas être retrouvé. Tu peux effacer le profil de <b>${esc(p.name)}</b> et en recréer un : sa progression sera perdue.</p>
+ <div class="cb"><button class="b" style="background:var(--ko);color:#fff;border:0" data-x="who-del" data-id="${p.id}">Effacer ce profil</button><button class="b p" data-x="who-back">Annuler</button></div>`);
+}
+function showLocal(msg,name){
+ S.pick=1;
+ open(`<h2>Profil sur cet appareil</h2><input class="fld" id="pName" maxlength="20" autocomplete="off" placeholder="Ton prénom" value="${esc(name||'')}" aria-label="Ton prénom">
+ <input class="fld" id="pPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Code à 4 chiffres (facultatif)" aria-label="Code à 4 chiffres, facultatif">
+ <p class="warn">Ta progression restera sur cet appareil. Tu pourras passer en compte en ligne plus tard, depuis ton profil. Sans code, il suffit de toucher ton prénom pour jouer.</p><p class="perr" id="pErr">${esc(msg||'')}</p>
+ <div class="cb"><button class="b p" data-x="who-create">Créer mon profil</button><button class="b" data-x="who-new">Retour</button></div>`);
+ setTimeout(()=>{const f=$('#pName');if(f&&desk())f.focus()},60);
+}
+function choose(p){
+ usePlayer(p);S.pick=0;close();
+ if(S.switching){S.switching=0;setMode('apprenti');S.hello=0}
+ say(p?`Bonjour ${p.name} ! Touche un ticket, puis prépare la boisson.`:'Tu joues en invité : rien ne sera gardé.');
+ const need=p?!p.help:!seen;
+ if(need){if(p){p.help=1;saveP()}else{seen=true;try{localStorage.setItem('bartuba-vu','1')}catch(e){}}showHelp()}else hello();
+}
+/* Connexion et inscription en ligne */
+async function account(isNew){
+ if(S.busy)return;
+ const n=normName(($('#pName')||{}).value||''),pw=($('#pPw')||{}).value||'',pw2=($('#pPw2')||{}).value||'';
+ const back=m=>isNew?showNew(m,n):showLogin(m,n);
+ if(!n)return back('Écris ton prénom.');
+ if(isNew&&pw.length<6)return back('Le mot de passe doit faire au moins 6 caractères.');
+ if(isNew&&pw!==pw2)return back('Les deux mots de passe ne sont pas pareils.');
+ if(!isNew&&!pw)return back('Écris ton mot de passe.');
+ /* un profil de cet appareil au même prénom, sans code, rejoint aussi le compte */
+ const from=isNew?(DB.list.find(q=>q.id===S.upg)||DB.list.find(q=>!q.pin&&q.name.toLowerCase()===n.toLowerCase())):null;
+ S.busy=1;const e1=$('#pErr');if(e1){e1.style.color='var(--mut)';e1.textContent=isNew?'Création du compte…':'Connexion…'}
+ sheet.querySelectorAll('.cb .b').forEach(b=>b.disabled=true);
+ try{
+  const me=isNew?await signUp(n,pw,from):await signIn(n,pw);
+  if(from){DB.list=DB.list.filter(q=>q.id!==from.id);if(DB.last===from.id)DB.last=null;saveDB()}
+  S.upg=null;S.busy=0;if(me.mdp)return showPw(1);choose(me);
+  if(from)say(`Compte créé : la progression de ${from.name} y est passée.`);
+ }catch(e){S.busy=0;sfx('erreur',.6);back(frErr(e))}
+}
+function switchPlayer(){
+ clearInterval(timer);timer=null;S.rush=null;S.paused=0;S.ended=0;S.switching=1;S.hello=1;showWho();
+}
+const avg=p=>p.served?Math.round(p.sum/p.served):0;
+const nStars=b=>Object.values(b).reduce((t,v)=>t+nst(v),0);
+function showProfile(){
+ if(!P)return open(`<h2>Invité</h2><p>Tu joues en invité : tes notes et tes statistiques ne sont pas gardées.</p><div class="cb"><button class="b p" data-x="who-switch">Choisir ou créer un profil</button><button class="b" data-x="close">Fermer</button></div>`);
+ const mast=Object.values(P.best).filter(v=>v>=90).length,st=nStars(P.best),stMax=R.length*3;
+ const errs=Object.entries(P.errs).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const weak=Object.entries(P.rec).map(([id,x])=>[id,Math.round(x.sum/x.n)]).filter(([id,m])=>RB[id]&&m<70).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ open(`<h2>${avHTML(P.name)} ${esc(P.name)}</h2><p class="warn">Joue depuis le ${new Date(P.since).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}${P.cloud?` · compte en ligne${P.role==='chef'?' · accès chef':''}${online()?'':' · hors connexion'}`:` · profil de cet appareil${P.pin?', protégé par un code':''}`}</p>
+ <div class="stg"><div>Boissons servies<b>${P.served}</b></div><div>Note moyenne<b>${P.served?avg(P)+'/100':'–'}</b></div>
+ <div>Recettes maîtrisées (90 et plus)<b>${mast} / ${R.length}</b></div><div>Record au Coup de feu<b>${P.rush.best!=null?P.rush.best+' pts':'–'}</b>${P.rush.games} partie${P.rush.games>1?'s':''} jouée${P.rush.games>1?'s':''}</div></div>
+ <p style="margin:4px 0 0;font-size:14px">Étoiles du carnet : <b>${st} / ${stMax}</b> ★</p><div class="bar"><i style="width:${Math.round(st/stMax*100)}%"></i></div>
+ ${errs.length?`<h3 style="font-size:15px;margin:10px 0 2px">À travailler</h3><ul class="ln">${errs.map(([k,n])=>`<li class="h">${esc(k)} <span class="warn">· ${n} fois</span></li>`).join('')}</ul>`:''}
+ ${weak.length?`<h3 style="font-size:15px;margin:10px 0 2px">Recettes à revoir</h3><div class="cb" style="margin-top:4px">${weak.map(([id,m])=>`<button class="b" data-x="again" data-r="${id}">${RB[id].n} · ${m}/100</button>`).join('')}</div>`:''}
+ <div class="cb"><button class="b p" data-x="rank">Classement de l’équipe</button>${P.cloud?'':'<button class="b" data-x="who-upg">Passer en compte en ligne</button>'}<button class="b" data-x="who-switch">Changer de joueur</button>${P.cloud?'<button class="b" data-x="who-pwc">Changer mon mot de passe</button><button class="b" data-x="who-out">Se déconnecter</button>':''}<button class="b" data-x="close">Fermer</button></div>
+ ${P.cloud?'<p class="warn" style="margin-top:8px">Sur une tablette partagée, pense à te déconnecter en partant.</p>':''}`);
+}
+const rankTable=(L,num)=>`<table class="rk"><tr><th>#</th><th>Joueur</th><th>★</th><th>Moy.</th><th>Coup de feu</th></tr>${L.sort((a,b)=>nStars(b.best)-nStars(a.best)||avg(b)-avg(a)).map((p,i)=>`<tr class="${P&&p.id===P.id?'me':''}"><td>${num?i+1:''}</td><td><span class="nm">${avHTML(p.name)}${esc(p.name)}</span></td><td>${nStars(p.best)}</td><td>${p.served?avg(p):'–'}</td><td>${p.rush.best!=null?p.rush.best:'–'}</td></tr>`).join('')}</table>`;
+async function showRank(){
+ const loc=[...DB.list],foot=`<div class="cb">${P?'<button class="b" data-x="profil">Mon profil</button>':''}<button class="b p" data-x="close">Fermer</button></div>`;
+ const local=()=>loc.length?rankTable(loc,1):'<p>Aucun profil pour l’instant.</p>';
+ if(!online()){open(`<h2>Classement de l’équipe</h2><p class="warn">Classé par étoiles du carnet, puis par note moyenne. Joueurs de cet appareil${ACC&&ACC.p?' (connecte-toi pour voir toute l’équipe)':''}.</p>${local()}${foot}`);return}
+ open(`<h2>Classement de l’équipe</h2><p class="warn">Chargement…</p>`);
+ try{const team=await cloudTeam(),me=team.find(p=>P&&p.uid===P.uid);if(me&&P)Object.assign(me,progOf(P),{id:P.id});
+  open(`<h2>Classement de l’équipe</h2><p class="warn">Tous les comptes en ligne, classés par étoiles du carnet, puis par note moyenne.</p>${rankTable(team,1)}${loc.length?`<h3 style="font-size:15px;margin:14px 0 2px">Profils de cet appareil</h3>${rankTable(loc,0)}`:''}${foot}`)}
+ catch(e){open(`<h2>Classement de l’équipe</h2><p class="perr">${esc(frErr(e))}</p><p class="warn">Joueurs de cet appareil :</p>${local()}${foot}`)}
+}
+function showHelp(){
+ open(`<h2>Comment jouer</h2>${S.rush?'':'<p><button class="b p" data-x="demo">▶ Voir la démo (1 min)</button></p>'}<ol class="ln" style="list-style:decimal;padding-left:20px">
+ <li style="padding-left:4px">Un ticket tombe en haut : touche la boisson à préparer.</li>
+ <li style="padding-left:4px">Touche le <b>verre</b> ou le <b>shaker</b> (cadre jaune) pour choisir où tu verses.</li>
+ <li style="padding-left:4px"><b>Bouteilles</b> : prends une bouteille et dose en cl. Le bouton Jet se maintient pour les sodas.</li>
+ <li style="padding-left:4px"><b>Gestes</b> : verre, glaçons, pilon, shaker, filtrer, garniture.</li>
+ <li style="padding-left:4px">L’interrupteur <b>Bar / Café</b> ouvre la machine à café.</li>
+ <li style="padding-left:4px"><b>Servir</b> : note sur 100 avec chaque erreur expliquée.</li></ol>
+ <p><b>Apprenti</b> : la recette te guide. <b>Barman</b> : de mémoire${REG.fiche?`, la recette coûte ${REG.fiche} points`:''}. <b>Coup de feu</b> : ${dureeTxt(REG.duree)}, plusieurs tickets, un client qui attend trop s’en va.</p>
+ <div class="cb"><button class="b p" data-x="close">C’est parti</button></div>`);
+}
+function showMenu(){const t=(k,n)=>`<button class="b${SON[k]?' on':''}" data-x="son-${k}">${n} : ${SON[k]?'activés':'coupés'}</button>`;open(`<h2>Menu</h2><div class="menu"><button class="b" data-x="profil">${P?`Profil et statistiques de ${esc(P.name)}`:'Profil (invité)'}</button><button class="b" data-x="rank">Classement de l’équipe</button><button class="b" data-x="who-switch">Changer de joueur</button>${estChef()?'<button class="b" data-c="home" style="font-weight:700">Espace chef</button>':''}<button class="b" data-x="carnet">Carnet de recettes</button><button class="b" data-x="svc">Coup de main au bar (recettes en vrai)</button><button class="b" data-x="help">Comment jouer</button>${S.rush?'':'<button class="b" data-x="demo">▶ Voir la démo (1 min)</button>'}${t('b','Bruitages')}${t('v','Voix')}${t('a','Ambiance')}</div><div class="cb"><button class="b" data-x="close">Fermer</button></div>`)}
+ov.addEventListener('click',e=>{
+ if(e.target===ov)return close();
+ const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+ if(x.startsWith('son-')){const k=x.slice(4);SON[k]=!SON[k];saveSon();if(k==='a')amb();if(k==='v'&&!SON.v&&vEl){vEl.pause();vQ=null}showMenu();return}
+ if(x==='close'){close();hello();if(S.mode!=='rush'&&!S.tickets.length){addTicket(1);draw()}}
+ if(x==='next'){close();if(S.mode!=='rush'){if(!S.tickets.length)addTicket(1);nextAct();draw()}}
+ if(x==='again'){S.ended=0;close();if(S.mode==='rush')setMode('apprenti');S.tickets=[];S.act=null;resetStation();addTicket(1,b.dataset.r);draw()}
+ if(x==='rush'){S.ended=0;close();setMode('rush')}
+ if(x==='carnet')showCarnet();
+ if(x==='profil')showProfile();
+ if(x==='rank')showRank();
+ if(x==='who-switch'){S.pick=0;close();switchPlayer()}
+ if(x==='who-new'){S.upg=null;showNew()}
+ if(x==='who-local')showLocal();
+ if(x==='who-login')showLogin();
+ if(x==='who-lost')showLost();
+ if(x==='who-pw')changePw();
+ if(x==='who-pwc')showPw(0);
+ if(x==='who-upg'){S.upg=P&&!P.cloud?P.id:null;S.pick=0;close();S.switching=1;S.hello=1;clearInterval(timer);timer=null;S.rush=null;showNew()}
+ if(x==='who-unupg'){const p=DB.list.find(q=>q.id===S.upg);S.upg=null;if(p)choose(p);else showWho()}
+ if(x==='who-cloud'){if(online()){if(ACC.p.mdp)return showPw(1);choose(ACC.p);syncMe()}else showLogin('Ta session a expiré : entre ton mot de passe.',ACC.p.name)}
+ if(x==='who-out'){const n=P&&P.name;S.pick=0;close();signOut().then(()=>{usePlayer(null);switchPlayer();say(`${n} est déconnecté de cet appareil.`)})}
+ if(x==='who-signin'||x==='who-signup')account(x==='who-signup');
+ if(x==='who-back'){S.upg=null;showWho()}
+ if(x==='who-guest')choose(null);
+ if(x==='who-pick'){const p=DB.list.find(q=>q.id===b.dataset.id);if(p){if(p.pin)showPin(p);else choose(p)}}
+ if(x==='who-ok'){const p=DB.list.find(q=>q.id===b.dataset.id),c=($('#pCode')||{}).value||'';if(p&&pinHash(c)===p.pin)choose(p);else{sfx('erreur',.6);showPin(p,'Code incorrect, réessaie.')}}
+ if(x==='who-forgot'){const p=DB.list.find(q=>q.id===b.dataset.id);if(p)showForgot(p)}
+ if(x==='who-del'){DB.list=DB.list.filter(q=>q.id!==b.dataset.id);if(DB.last===b.dataset.id)DB.last=null;saveDB();showWho()}
+ if(x==='who-create'){
+  const n=($('#pName').value||'').trim().replace(/\s+/g,' '),c=($('#pPin').value||'').trim();
+  if(!n)return showLocal('Écris ton prénom.');
+  if(DB.list.some(q=>q.name.toLowerCase()===n.toLowerCase()))return showLocal('Ce prénom existe déjà : ajoute l’initiale de ton nom.',n);
+  if(c&&!/^\d{4}$/.test(c))return showLocal('Le code doit faire exactement 4 chiffres.',n);
+  choose(makeProfile(n,c||null));
+ }
+ if(x==='help')showHelp();
+ if(x==='demo')showDemo();
+ if(x==='home-ok'){S.paused=0;close();setMode('apprenti');goHome()}
+ if(x==='svc'){S.pick=0;close();if(S.rush)setMode('apprenti');svcOpen()}
+});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.demo)return closeDemo();close()});
+sheet.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const b=sheet.querySelector('.cb .b.p');if(b)b.click()}});
+
+/* ---------- Commandes ---------- */
+const on=(id,ev,f)=>$(id).addEventListener(ev,f);
+on('#modes','click',e=>{const b=e.target.closest('[data-m]');if(b){sfx('ui_tap',.6);setMode(b.dataset.m)}});
+on('#bMenu','click',()=>{sfx('ui_tap',.6);showMenu()});
+on('#bWho','click',()=>{sfx('ui_tap',.6);showProfile()});
+on('#catSel','change',e=>{S.cat=e.target.value;if(S.mode!=='rush'){S.tickets=[];S.act=null;resetStation();addTicket(1)}draw()});
+on('#rail','click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=S.tickets.find(x=>x.id==b.dataset.t),i=+b.dataset.n;if(t&&!t.items[i].done){S.act={t:t.id,i};S.hint=false;autoWs();drawTickets();drawFiche();say('Commande : '+RB[t.items[i].rid].n);voice('v_cmd_'+t.items[i].rid)}});
+on('#sw','click',e=>{const b=e.target.closest('[data-w]');if(b)setWs(b.dataset.w)});
+on('#cGlass','click',()=>{if(!S.glass)return say('Choisis d’abord un verre dans Gestes.');S.tg='glass';drawStation();say('Tu verses dans le verre.')});
+on('#cTin','click',()=>{S.tg='tin';drawStation();say('Tu verses dans le shaker.')});
+const pickGlass=e=>{const b=e.target.closest('[data-gl]');if(!b)return;S.glass=newGlass(b.dataset.gl);sfx(CUPS.includes(b.dataset.gl)?'tasse_pose':'verre_pose');if(S.ws==='cafe')S.tg='glass';say(GL[b.dataset.gl].n+' posé sur le plan de travail.');drawStation()};
+on('#glasses','click',pickGlass);on('#cups','click',pickGlass);
+on('#gars','click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;if(!S.glass)return err('Choisis d’abord un verre.','v_err_verre');S.glass.gar=b.dataset.ga||null;if(S.glass.gar)sfx('garniture');drawStation()});
+$('#acts').innerHTML=ACTS.map(([n,,c],i)=>`<button class="b${c?' '+c:''}" data-a="${i}">${n}</button>`).join('');
+on('#acts','click',e=>{const b=e.target.closest('[data-a]');if(!b)return;ACTS[+b.dataset.a][1]();drawStation()});
+on('#bTrash','click',()=>{resetStation();sfx('jeter');say('Verre jeté, on recommence.');drawStation()});
+on('#bServe','click',serve);
+on('#grp','click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.grp=+b.dataset.g;drawShelf()});
+on('#ings','click',e=>{const b=e.target.closest('[data-i]');if(!b||b.dataset.pc)return;S.sel=b.dataset.i;drawShelf();drawPour()});
+/* Ajouts à la pièce : toucher pour compter, glisser sur le verre ou le shaker */
+function putPieces(k,where){
+ const n=S.cnt[k]||0;if(!n)return err('Touche d’abord la touche pour compter.','v_err_compter');
+ if(where==='glass'&&!S.glass)return err('Choisis d’abord un verre dans Gestes.','v_err_verre');
+ S.tg=where;pour(k,n);S.cnt[k]=0;sfx('piece_ajout');if(k==='concombre'&&where==='tin')tip('v_tip_pilon',600);
+ say(`${n} ${I[k].pc} → ${where==='glass'?'le verre':'le shaker'}${k==='concombre'&&where==='tin'?' · pense au pilon':''}`);
+ drawShelf();drawStation();
+}
+let drag=null;
+on('#ings','pointerdown',e=>{const b=e.target.closest('[data-pc]');if(!b)return;e.preventDefault();drag={k:b.dataset.i,b,x:e.clientX,y:e.clientY,moved:false,g:null}});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){
+  if(!(S.cnt[drag.k]>0))S.cnt[drag.k]=1;
+  drag.moved=true;drag.g=drag.b.cloneNode(true);drag.g.classList.add('ghost');drag.g.style.width=drag.b.offsetWidth+'px';
+  const bd=drag.g.querySelector('.bdg');if(bd)bd.textContent=S.cnt[drag.k];else drag.g.insertAdjacentHTML('beforeend',`<em class="bdg">${S.cnt[drag.k]}</em>`);
+  document.body.append(drag.g);
+ }
+ if(drag.moved){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+  const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest('#cGlass,#cTin');
+  $('#cGlass').classList.toggle('drop',!!c&&c.id==='cGlass');$('#cTin').classList.toggle('drop',!!c&&c.id==='cTin');}
+});
+const endDrag=e=>{
+ if(!drag)return;const d=drag;drag=null;
+ $('#cGlass').classList.remove('drop');$('#cTin').classList.remove('drop');
+ if(d.g)d.g.remove();
+ S.sel=d.k;
+ if(!d.moved){S.cnt[d.k]=(S.cnt[d.k]||0)+1;sfx('compteur',.7);say(`${I[d.k].n} : ${S.cnt[d.k]} prête${S.cnt[d.k]>1?'s':''}, glisse sur le verre ou le shaker`);drawShelf();drawPour();return}
+ const t=e.type==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest('#cGlass,#cTin');
+ if(c)putPieces(d.k,c.id==='cGlass'?'glass':'tin');else{say('Lâche la touche sur le verre ou sur le shaker.');drawShelf();drawPour()}
+};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+on('#pour','click',e=>{const b=e.target.closest('[data-put]');if(!b||!S.sel)return;const p=b.dataset.put,k=S.sel;
+ if(p==='0'){S.cnt[k]=0;drawShelf();drawPour()}else if(p==='1'){S.cnt[k]=(S.cnt[k]||0)+1;sfx('compteur',.7);drawShelf();drawPour()}else putPieces(k,p)});
+on('#pour','click',e=>{const b=e.target.closest('[data-j]');if(!b||!S.sel)return;if(pour(S.sel,+b.dataset.j)){sfx('verser_doseur');say(`${I[S.sel].n} : +${fmt(S.sel,+b.dataset.j)}`);drawStation()}});
+on('#tabs','click',e=>{const b=e.target.closest('[data-p]');if(!b)return;sfx('ui_onglet',.6);S.tab=b.dataset.p;drawTabs()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-hint]')){S.hint=true;voice('v_indice');drawFiche()}});
+
+/* Verser en maintenant le bouton */
+function hold(match,getK,step,onStart,onEnd,snd){
+ let iv=null,n=0;
+ const stop=()=>{if(iv){clearInterval(iv);iv=null;loopStop();onEnd&&onEnd(n)}};
+ document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest(match))return;
+  e.preventDefault();if(!getK()&&!onStart)return;if(onStart&&onStart()===false)return;n=0;if(snd&&getK())loopStart(snd());
+  iv=setInterval(()=>{const k=getK();if(k&&pour(k,step)){n+=step;const tot=cont().c[k];say(`${I[k].n} : ${fmt(k,n)} versés`+(tot>n?` (total ${fmt(k,tot)})`:''));drawStation()}else stop()},120);
+ });
+ ['pointerup','pointercancel'].forEach(x=>document.addEventListener(x,stop));
+}
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#bJet,#bExtr,#bMilk'))e.preventDefault()});
+hold('#bJet',()=>S.sel,5,null,null,()=>S.sel==='eau'?'eau_carafe':I[S.sel].f?'soda_verse':'verser_jet');
+/* Commande de café sans tasse posée : on refuse plutôt que de verser dans le shaker */
+const noCup=()=>{const r=actRec();if(S.tg==='tin'&&r&&r.c==='cafe'){err('Pose d’abord une tasse.','v_err_verre');return true}return false};
+/* Une mouture sert une seule tasse : on peut compléter la même tasse, pas en faire une autre */
+hold('#bExtr',()=>'cafe',2,()=>{if(noCup())return false;if(!S.mach.ready&&!(S.mach.cup&&S.mach.cup===cont())){say('Porte-filtre pas rechargé : le café sera trop léger !');voice('v_err_porte_filtre')}},n=>{if(n>0){if(S.mach.ready)S.mach.cup=cont();S.mach.ready=false}drawStation()},()=>'extraction');
+/* Le pichet garde son lait jusqu’au service ou à « Jeter » : on peut compléter */
+hold('#bMilk',()=>S.pitch==='c'?'lait_c':S.pitch==='m'?'lait_m':null,5,()=>{if(noCup())return false;if(!S.pitch){err('Chauffe ou fais mousser le lait d’abord.','v_err_lait');return false}},()=>drawStation(),()=>'lait_verse');
+on('#bGrind','click',()=>{S.mach.ready=true;sfx('moudre');setTimeout(()=>sfx('tasser'),1800);say('Café moulu, porte-filtre tassé et enclenché.');drawStation()});
+on('#bHot','click',()=>{S.pitch='c';sfx('vapeur_chaud');say('Lait chauffé à la buse vapeur, sans mousse.');drawStation()});
+on('#bFoam','click',()=>{S.pitch='m';sfx('vapeur_mousse');say('Lait moussé : mousse fine et épaisse.');drawStation()});
+
+
+/* Flèches de défilement sur les rangées */
+function arrows(){
+ document.querySelectorAll('.sx').forEach(sx=>{
+  let w=sx.parentElement;
+  if(!w.classList.contains('sxw')){
+   w=document.createElement('div');w.className='sxw';sx.before(w);w.append(sx);
+   const mk=(c,t,lab)=>{const b=document.createElement('button');b.className='ar '+c;b.setAttribute('aria-label',lab);b.innerHTML=`<span>${t}</span>`;b.onclick=()=>sx.scrollBy({left:(c==='l'?-1:1)*sx.clientWidth*.7,behavior:'smooth'});w.append(b);return b};
+   mk('l','‹','Défiler à gauche');mk('r','›','Défiler à droite');
+   sx.addEventListener('scroll',()=>upd(sx),{passive:true});
+  }
+  upd(sx);
+ });
+}
+function upd(sx){
+ const w=sx.parentElement,l=w.querySelector('.ar.l'),r=w.querySelector('.ar.r');if(!l)return;
+ const over=sx.scrollWidth>sx.clientWidth+2;
+ l.classList.toggle('show',over&&sx.scrollLeft>4);
+ r.classList.toggle('show',over&&sx.scrollLeft<sx.scrollWidth-sx.clientWidth-4);
+}
+const updAll=()=>document.querySelectorAll('.sx').forEach(upd);
+const roA=new ResizeObserver(updAll);
+MID.addEventListener('change',()=>drawTabs());
+/* ---------- La carte modifiable (recettes, ingrédients, garnitures) ----------
+   Le jeu garde la carte d'origine. Les changements du chef sont des « lignes »
+   {type, id, donnees, supprime}, rangées dans cet appareil et, une fois les comptes
+   en ligne branchés, dans Supabase (table carte) pour tous les appareils. */
+const DEF_ING=ING.map(x=>({...x})),DEF_GAR={...GAR},DEF_GARC={...GARC},DEF_R=JSON.parse(JSON.stringify(R));
+const DEF_RID=new Set(DEF_R.map(r=>r.id));
+let CARTE=[];try{const x=JSON.parse(localStorage.getItem('bartuba-carte')||'[]');if(Array.isArray(x))CARTE=x}catch(e){}
+const saveCarte=()=>{try{localStorage.setItem('bartuba-carte',JSON.stringify(CARTE))}catch(e){}};
+function applyCarte(){
+ const rows=t=>CARTE.filter(l=>l.type===t);
+ /* réglages */
+ Object.assign(REG,REG_DEF);rows('reglages').forEach(l=>{if(!l.supprime)Object.assign(REG,regClean(l.donnees))});
+ /* ingrédients */
+ const ing=DEF_ING.map(x=>({...x}));
+ rows('ingredient').forEach(l=>{const i=ing.findIndex(x=>x.id===l.id);if(l.supprime){if(i>=0)ing.splice(i,1)}else if(l.donnees){const d={...l.donnees,id:l.id};if(i>=0)ing[i]=d;else ing.push(d)}});
+ ING.length=0;ING.push(...ing);Object.keys(I).forEach(k=>delete I[k]);ING.forEach(x=>I[x.id]=x);
+ /* garnitures */
+ Object.keys(GAR).forEach(k=>delete GAR[k]);Object.assign(GAR,DEF_GAR);Object.keys(GARC).forEach(k=>delete GARC[k]);Object.assign(GARC,DEF_GARC);
+ rows('garniture').forEach(l=>{if(l.supprime){delete GAR[l.id];delete GARC[l.id]}else if(l.donnees){GAR[l.id]=l.donnees.n;GARC[l.id]=l.donnees.c}});
+ /* recettes : on écarte celles qui citent un ingrédient ou une garniture disparus */
+ const rec=DEF_R.map(r=>JSON.parse(JSON.stringify(r)));
+ rows('recette').forEach(l=>{const i=rec.findIndex(x=>x.id===l.id);if(l.supprime){if(i>=0)rec.splice(i,1)}else if(l.donnees){const d={...JSON.parse(JSON.stringify(l.donnees)),id:l.id};if(i>=0)rec[i]=d;else rec.push(d)}});
+ const okR=r=>r&&r.n&&Array.isArray(r.gl)&&r.gl.length&&r.gl.every(g=>GL[g])&&CATS[r.c]&&r.ings&&Object.keys(r.ings).length&&[...Object.keys(r.ings),...Object.keys(r.top||{})].every(k=>I[k])&&(!r.gar||GAR[r.gar]);
+ R.length=0;R.push(...rec.filter(okR));Object.keys(RB).forEach(k=>delete RB[k]);R.forEach(r=>RB[r.id]=r);
+ /* tickets en cours qui pointent vers une recette retirée */
+ S.tickets.forEach(t=>t.items=t.items.filter(it=>RB[it.rid]));S.tickets=S.tickets.filter(t=>t.items.length);
+ if(S.act&&!actItem())S.act=null;if(!S.act)nextAct();
+}
+function setLine(type,id,donnees,supprime){
+ CARTE=CARTE.filter(l=>!(l.type===type&&l.id===id));
+ const isDef=type==='recette'?DEF_RID.has(id):type==='ingredient'?DEF_ING.some(x=>x.id===id):id in DEF_GAR;
+ if(supprime){if(isDef)CARTE.push({type,id,donnees:null,supprime:true})}
+ else CARTE.push({type,id,donnees,supprime:false});
+ saveCarte();applyCarte();draw();
+ if(typeof cloudLine==='function')cloudLine(type,id,supprime&&!isDef?undefined:{donnees:supprime?null:donnees,supprime:!!supprime});
+}
+const slug=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'x';
+const newId=(prefix,name,taken)=>{let b=prefix+slug(name),id=b,i=2;while(taken(id))id=b+'_'+i++;return id};
+
+/* ---------- Accès chef ---------- */
+/* En local (localhost), ?dev=chef ouvre l'espace chef pour essayer sans compte : la vraie
+   protection des données en ligne est faite par le serveur (Supabase), pas par la page. */
+const DEV_CHEF=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).get('dev')==='chef';
+const estChef=()=>DEV_CHEF||!!(P&&P.role==='chef');
+
+/* ---------- Espace chef : fenêtres ---------- */
+const TECH={shake:'Au shaker',stir:'Remué au verre à mélange',build:'Directement au verre',coffee:'Machine à café'};
+const unit=k=>I[k]&&I[k].pc?I[k].pc:'cl';
+const toForm=(k,v)=>I[k]&&I[k].pc?v:Math.round(v)/10;      /* ml → cl affichés */
+const fromForm=(k,v)=>I[k]&&I[k].pc?Math.round(v):Math.round(v*10*100)/100;
+const ingOptions=sel=>G.map((g,gi)=>`<optgroup label="${esc(g)}">${ING.filter(x=>x.g===gi).map(x=>`<option value="${x.id}"${x.id===sel?' selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')+`<optgroup label="Café">${ING.filter(x=>x.g===7).map(x=>`<option value="${x.id}"${x.id===sel?' selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`;
+const ingRow=(k,v)=>`<div class="frow"><select class="fld fi">${ingOptions(k)}</select><input class="fld fq" type="number" inputmode="decimal" min="0" step="0.25" value="${v!=null?toForm(k,v):''}" aria-label="Quantité"><span class="fu">${unit(k)}</span><button class="b" data-c="row-del" aria-label="Retirer">✕</button></div>`;
+const chefBar=(t,back)=>`<p class="warn" style="margin:0 0 4px">Espace chef${DEV_CHEF?' · essai local':''}</p><h2>${t}</h2>`;
+const listRows=a=>`<div class="menu pl">${a}</div>`;
+
+function chefHome(){
+ S.edit=0;
+ const nR=CARTE.filter(l=>l.type==='recette').length,nI=CARTE.filter(l=>l.type==='ingredient'||l.type==='garniture').length;
+ open(`${chefBar('Espace chef')}<p class="warn">${R.length} recettes à la carte · ${nR+nI?`${nR+nI} changement${nR+nI>1?'s':''} par rapport à la carte d’origine`:'carte d’origine'}${carteCloud()?(QUEUE.length?' · envoi en attente':' · partagé avec tous les appareils'):' · gardé sur cet appareil'}</p>
+ ${listRows(`<button class="b" data-c="recettes">Recettes</button><button class="b" data-c="ingredients">Ingrédients et bouteilles</button><button class="b" data-c="garnitures">Garnitures</button><button class="b" data-c="equipe">L’équipe et l’accès chef</button><button class="b" data-c="reglages">Réglages du jeu</button><button class="b" data-c="export">Exporter la carte (fichier de sauvegarde)</button><button class="b" data-c="import">Importer une carte</button><button class="b" data-c="reset">Revenir à la carte d’origine</button>`)}
+ <div class="cb"><button class="b p" data-x="close">Fermer</button></div>`);
+}
+function chefRecipes(){
+ S.edit=0;
+ open(`${chefBar('Recettes')}<div class="cb" style="margin:6px 0 10px"><button class="b p" data-c="r-new">+ Nouvelle recette</button><button class="b" data-c="home">Retour</button></div>
+ ${Object.entries(CATS).map(([c,n])=>`<h3 style="margin:12px 0 4px;font-size:15px">${n}</h3>${listRows(R.filter(r=>r.c===c).map(r=>`<button class="b" data-c="r-edit" data-id="${r.id}"><span>${esc(r.n)}</span><small>${DEF_RID.has(r.id)?(CARTE.some(l=>l.type==='recette'&&l.id===r.id)?'modifiée':''):'ajoutée'}</small></button>`).join('')||'<p class="warn">Aucune recette.</p>')}`).join('')}
+ ${CARTE.filter(l=>l.type==='recette'&&l.supprime).length?`<h3 style="margin:12px 0 4px;font-size:15px">Retirées de la carte</h3>${listRows(CARTE.filter(l=>l.type==='recette'&&l.supprime).map(l=>`<button class="b" data-c="r-restore" data-id="${l.id}"><span>${esc((DEF_R.find(r=>r.id===l.id)||{}).n||l.id)}</span><small>remettre</small></button>`).join(''))}`:''}`);
+}
+function recipeForm(r,msg){
+ const isNew=!r;r=r||{n:'',c:'maison',p:'',d:'',gl:['highball'],m:'shake',st:'double',ice:true,ings:{},top:{},gar:null};
+ S.edit=1;S.ed={id:isNew?null:r.id};
+ const ice=r.ice==='opt'?'opt':r.ice?'oui':'non';
+ open(`${chefBar(isNew?'Nouvelle recette':'Modifier : '+esc(r.n))}<div class="fm" id="fm" data-m="${r.m}">
+ <label>Nom<input class="fld" id="f_n" maxlength="40" value="${esc(r.n)}"></label>
+ <div class="f2"><label>Catégorie<select class="fld" id="f_c">${Object.entries(CATS).map(([k,n])=>`<option value="${k}"${r.c===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Prix (€)<input class="fld" id="f_p" type="number" inputmode="decimal" min="0" step="0.5" value="${r.p??''}"></label></div>
+ <label>Description courte<input class="fld" id="f_d" maxlength="60" value="${esc(r.d||'')}" placeholder="Ex. : Frais, végétal, méditerranéen"></label>
+ <p class="fl">Verre (un ou plusieurs)</p><div class="chk">${Object.entries(GL).map(([k,g])=>`<label><input type="checkbox" name="f_gl" value="${k}"${r.gl.includes(k)?' checked':''}>${g.n}</label>`).join('')}</div>
+ <label>Technique<select class="fld" id="f_m">${Object.entries(TECH).map(([k,n])=>`<option value="${k}"${r.m===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="chk o-shake"><label><input type="checkbox" id="f_hard"${r.hard?' checked':''}>Hard shake</label><label><input type="checkbox" id="f_dry"${r.dry?' checked':''}>Dry shake d’abord (sans glace)</label></div>
+ <label class="o-strain">Filtration<select class="fld" id="f_st"><option value="simple"${r.st!=='double'?' selected':''}>Simple (passoire)</option><option value="double"${r.st==='double'?' selected':''}>Double (passoire + tamis)</option></select></label>
+ <div class="chk o-build"><label><input type="checkbox" id="f_stir"${r.stir?' checked':''}>Remuer doucement dans le verre</label></div>
+ <div class="f2 o-nocoffee"><label>Glace dans le verre<select class="fld" id="f_ice"><option value="oui"${ice==='oui'?' selected':''}>Oui, glaçons frais</option><option value="non"${ice==='non'?' selected':''}>Non, sans glace</option><option value="opt"${ice==='opt'?' selected':''}>Au choix du client</option></select></label>
+ <label>Garniture<select class="fld" id="f_gar"><option value="">Aucune</option>${Object.entries(GAR).map(([k,n])=>`<option value="${k}"${r.gar===k?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+ <div class="chk o-nocoffee"><label><input type="checkbox" id="f_salt"${r.salt?' checked':''}>Bordure de sel (au choix)</label></div>
+ <p class="fl">Ingrédients <span class="warn o-mix">(dans le shaker ou le verre à mélange)</span></p><div id="f_ings">${Object.entries(r.ings).map(([k,v])=>ingRow(k,v)).join('')}</div>
+ <button class="b" data-c="row-add" data-to="f_ings">+ Ajouter un ingrédient</button>
+ <div class="o-top"><p class="fl">Pour compléter dans le verre <span class="warn">(sodas, tonic, prosecco, eau…)</span></p><div id="f_tops">${Object.entries(r.top||{}).map(([k,v])=>ingRow(k,v)).join('')}</div>
+ <button class="b" data-c="row-add" data-to="f_tops">+ Ajouter</button></div>
+ <p class="fl">Aperçu de la fiche</p><ol class="prev" id="f_prev"></ol>
+ <p class="perr" id="pErr">${esc(msg||'')}</p></div>
+ <div class="cb"><button class="b p" data-c="r-save">Enregistrer</button>${isNew?'':'<button class="b" data-c="r-dup">Dupliquer</button><button class="b" data-c="r-del" style="color:var(--ko)">Retirer de la carte</button>'}<button class="b" data-c="recettes">Annuler</button></div>`);
+ formSync();
+}
+/* Lit le formulaire de recette ; renvoie [recette, erreur] */
+function readRecipe(){
+ const v=id=>($('#'+id)||{}).value,ck=id=>!!($('#'+id)||{}).checked;
+ const rows=id=>{const o={};let bad=null;document.querySelectorAll(`#${id} .frow`).forEach(f=>{const k=f.querySelector('.fi').value,q=parseFloat(String(f.querySelector('.fq').value).replace(',','.'));if(!(q>0)){bad=`Quantité manquante pour ${I[k].n}`;return}o[k]=(o[k]||0)+fromForm(k,q)});return[o,bad]};
+ const m=v('f_m'),[ings,b1]=rows('f_ings'),[top,b2]=m==='coffee'?[{},null]:rows('f_tops');
+ const r={n:(v('f_n')||'').trim(),c:v('f_c'),d:(v('f_d')||'').trim(),gl:[...document.querySelectorAll('[name=f_gl]:checked')].map(x=>x.value),m,ings};
+ const p=parseFloat(String(v('f_p')||'').replace(',','.'));if(p>=0&&m!=='coffee'||p>0)r.p=p;
+ if(Object.keys(top).length)r.top=top;
+ if(m==='shake'){if(ck('f_hard'))r.hard=true;if(ck('f_dry'))r.dry=true}
+ if(m==='shake'||m==='stir')r.st=v('f_st');
+ if(m==='build'&&ck('f_stir'))r.stir=true;
+ if(m==='coffee'){r.ice=false;r.gar=null}
+ else{const i=v('f_ice');r.ice=i==='opt'?'opt':i==='oui';r.gar=v('f_gar')||null;if(ck('f_salt'))r.salt=true}
+ if(!r.d)r.d=TECH[m];
+ const err=!r.n?'Donne un nom à la recette.':R.some(x=>x.id!==S.ed.id&&x.n.toLowerCase()===r.n.toLowerCase())?'Une autre recette porte déjà ce nom.':!r.gl.length?'Choisis au moins un verre.':b1||b2||(!Object.keys(ings).length?'Ajoute au moins un ingrédient.':null)||(m==='coffee'&&!ings.cafe?'Une recette de café doit contenir du café.':null);
+ return[r,err];
+}
+function formSync(){
+ const fm=$('#fm');if(!fm)return;fm.dataset.m=$('#f_m').value;
+ document.querySelectorAll('#fm .frow').forEach(f=>{f.querySelector('.fu').textContent=unit(f.querySelector('.fi').value)});
+ const[r]=readRecipe();
+ try{$('#f_prev').innerHTML=Object.keys(r.ings).length&&r.gl.length?steps(r).map(s=>`<li>${esc(s)}</li>`).join(''):'<li class="warn">Choisis un verre et ajoute des ingrédients pour voir les étapes.</li>'}catch(e){$('#f_prev').innerHTML=''}
+}
+function chefIngredients(){
+ S.edit=0;
+ open(`${chefBar('Ingrédients et bouteilles')}<div class="cb" style="margin:6px 0 10px"><button class="b p" data-c="i-new">+ Nouvel ingrédient</button><button class="b" data-c="home">Retour</button></div>
+ ${G.map((g,gi)=>`<h3 style="margin:12px 0 4px;font-size:15px">${esc(g)}</h3>${listRows(ING.filter(x=>x.g===gi).map(x=>`<button class="b" data-c="i-edit" data-id="${x.id}"><i class="swc" style="background:${x.c}"></i><span>${esc(x.n)}</span><small>${x.f?'gazeux':''}${x.pc?'à la pièce':''}</small></button>`).join(''))}`).join('')}`);
+}
+function ingForm(x,msg){
+ const isNew=!x;x=x||{n:'',g:0,c:'#e8dcc0',f:false,pc:''};S.edit=1;S.ed={id:isNew?null:x.id};
+ open(`${chefBar(isNew?'Nouvel ingrédient':'Modifier : '+esc(x.n))}<div class="fm">
+ <label>Nom<input class="fld" id="i_n" maxlength="30" value="${esc(x.n)}"></label>
+ <div class="f2"><label>Rayon<select class="fld" id="i_g">${G.map((g,i)=>`<option value="${i}"${x.g===i?' selected':''}>${esc(g)}</option>`).join('')}</select></label>
+ <label>Couleur dans le verre<input class="fld" id="i_c" type="color" value="${x.c}"></label></div>
+ <div class="chk"><label><input type="checkbox" id="i_f"${x.f?' checked':''}>Gazeux (ne passe jamais au shaker, se verse au jet)</label>
+ <label><input type="checkbox" id="i_pcb"${x.pc?' checked':''}>Se compte à la pièce</label></div>
+ <label>Unité, si à la pièce<input class="fld" id="i_pc" maxlength="16" value="${esc(x.pc||'')}" placeholder="Ex. : feuille(s), rondelle(s)"></label>
+ <p class="perr" id="pErr">${esc(msg||'')}</p></div>
+ <div class="cb"><button class="b p" data-c="i-save">Enregistrer</button>${isNew?'':'<button class="b" data-c="i-del" style="color:var(--ko)">Supprimer</button>'}<button class="b" data-c="ingredients">Annuler</button></div>`);
+}
+function chefGarnishes(){
+ S.edit=0;
+ open(`${chefBar('Garnitures')}<div class="cb" style="margin:6px 0 10px"><button class="b p" data-c="g-new">+ Nouvelle garniture</button><button class="b" data-c="home">Retour</button></div>
+ ${listRows(Object.entries(GAR).map(([k,n])=>`<button class="b" data-c="g-edit" data-id="${k}"><i class="swc" style="background:${garColor(k)}"></i><span>${esc(n)}</span></button>`).join(''))}`);
+}
+function garForm(k,msg){
+ const isNew=!k;S.edit=1;S.ed={id:k||null};
+ open(`${chefBar(isNew?'Nouvelle garniture':'Modifier : '+esc(GAR[k]))}<div class="fm">
+ <label>Nom<input class="fld" id="g_n" maxlength="40" value="${esc(isNew?'':GAR[k])}"></label>
+ <label>Couleur<input class="fld" id="g_c" type="color" value="${isNew?'#7fbf55':garColor(k)}"></label>
+ <p class="perr" id="pErr">${esc(msg||'')}</p></div>
+ <div class="cb"><button class="b p" data-c="g-save">Enregistrer</button>${isNew?'':'<button class="b" data-c="g-del" style="color:var(--ko)">Supprimer</button>'}<button class="b" data-c="garnitures">Annuler</button></div>`);
+}
+const usedBy=(fn)=>R.filter(fn).map(r=>r.n);
+/* L'équipe : stats de chacun, et l'accès chef donné ou retiré (sommelier, second…) */
+async function chefTeam(msg){
+ if(!online()||!P||!P.cloud){open(`${chefBar('L’équipe')}<p>Connecte-toi avec ton compte chef pour voir l’équipe et donner l’accès chef.</p><div class="cb"><button class="b p" data-c="home">Retour</button></div>`);return}
+ open(`${chefBar('L’équipe')}<p class="warn">Chargement…</p>`);
+ try{const team=await cloudTeam();S.team=team;
+  const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?'aujourd’hui':d<2?'hier':`il y a ${d} j`};
+  open(`${chefBar('L’équipe')}<p class="warn">Touche un joueur pour voir sa fiche, lui donner l’accès chef (sommelier, second…) ou lui remettre un mot de passe s’il l’a oublié.</p><p class="perr" id="pErr" style="${msg&&msg[0]==='✓'?'color:var(--ok)':''}">${esc(msg||'')}</p>
+  <table class="rk tm"><tr><th>Joueur</th><th>Servies</th><th>Moy.</th><th>★</th><th>Vu</th></tr>${team.map(p=>`<tr class="pick${p.uid===P.uid?' me':''}" data-c="joueur" data-id="${p.uid}" tabindex="0"><td><span class="nm">${avHTML(p.name)}<span>${esc(p.name)}${p.role==='chef'?' <small class="tag">chef</small>':''}${p.mdp?' <small class="tag">mdp provisoire</small>':''}</span></span></td><td>${p.served}</td><td>${p.served?avg(p):'–'}</td><td>${nStars(p.best)}</td><td style="font-size:12px">${ago(p.seen)}</td></tr>`).join('')}</table>
+  <div class="cb"><button class="b p" data-c="home">Retour</button></div>`)}
+ catch(e){open(`${chefBar('L’équipe')}<p class="perr">${esc(frErr(e))}</p><div class="cb"><button class="b p" data-c="home">Retour</button></div>`)}
+}
+async function setRole(uid,r){
+ const p=(S.team||[]).find(q=>q.uid===uid),n=p?p.name:'ce joueur';
+ try{await api('/rest/v1/rpc/changer_role',{method:'POST',body:{cible:uid,nouveau:r}});
+  if(uid===P.uid){await syncMe();if(!estChef()){close();say('Tu n’as plus l’accès chef.');return}}
+  p.role=r;chefPlayer(uid,r==='chef'?`✓ ${n} a maintenant l’accès chef.`:`✓ ${n} n’a plus l’accès chef.`)}
+ catch(e){chefPlayer(uid,/garder au moins un chef/.test(e.message)?'Impossible : il faut garder au moins un chef.':frErr(e))}
+}
+function chefPlayer(uid,msg){
+ const p=(S.team||[]).find(q=>q.uid===uid);if(!p)return chefTeam();const me=uid===P.uid;
+ const errs=Object.entries(p.errs).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ open(`${chefBar(`${avHTML(p.name)} ${esc(p.name)}`)}<p class="warn">Compte créé le ${new Date(p.since).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${p.role==='chef'?'accès chef':'joueur'}${p.mdp?' · mot de passe provisoire pas encore changé':''}</p>
+ <p class="perr" id="pErr" style="${msg&&msg[0]==='✓'?'color:var(--ok)':''}">${esc(msg||'')}</p>
+ <div class="stg"><div>Boissons servies<b>${p.served}</b></div><div>Note moyenne<b>${p.served?avg(p)+'/100':'–'}</b></div><div>Recettes maîtrisées<b>${Object.values(p.best).filter(v=>v>=90).length} / ${R.length}</b></div><div>Record au Coup de feu<b>${p.rush.best!=null?p.rush.best+' pts':'–'}</b></div></div>
+ ${errs.length?`<p style="font-size:14px;margin:6px 0 0">À travailler : ${errs.map(([k,n])=>`${esc(k)} (${n})`).join(', ')}</p>`:''}
+ <div class="menu" style="margin-top:12px"><button class="b" data-c="role" data-id="${p.uid}|${p.role==='chef'?'joueur':'chef'}">${p.role==='chef'?'Retirer l’accès chef':'Donner l’accès chef'}</button>
+ ${me?'':`<button class="b" data-c="mdp" data-id="${p.uid}">Mot de passe oublié : en donner un provisoire</button>`}</div>
+ <div class="cb"><button class="b p" data-c="equipe">Retour à l’équipe</button></div>`);
+}
+const tempPw=()=>'tuba'+String(crypto.getRandomValues(new Uint32Array(1))[0]%9000+1000);
+function chefPw(uid,msg){
+ const p=(S.team||[]).find(q=>q.uid===uid);if(!p)return chefTeam();
+ open(`${chefBar('Mot de passe provisoire')}<p>Donne ce mot de passe à <b>${esc(p.name)}</b>, de vive voix. À sa prochaine connexion, il devra en choisir un nouveau. Ses appareils encore connectés seront déconnectés.</p>
+ <input class="fld" id="tPw" maxlength="40" autocomplete="off" value="${tempPw()}" aria-label="Mot de passe provisoire" style="font-family:'Courier Prime',monospace;font-size:20px;text-align:center">
+ <p class="perr" id="pErr">${esc(msg||'')}</p>
+ <div class="cb"><button class="b p" data-c="mdp-ok" data-id="${uid}">Valider ce mot de passe</button><button class="b" data-c="joueur" data-id="${uid}">Annuler</button></div>`);
+}
+async function resetPw(uid){
+ const p=(S.team||[]).find(q=>q.uid===uid),pw=($('#tPw').value||'').trim();
+ if(pw.length<6)return $('#pErr').textContent='Au moins 6 caractères.';
+ if(S.busy)return;S.busy=1;$('#pErr').style.color='var(--mut)';$('#pErr').textContent='Enregistrement…';
+ try{await api('/rest/v1/rpc/remettre_mdp',{method:'POST',body:{cible:uid,provisoire:pw}});S.busy=0;p.mdp=true;
+  open(`${chefBar('Mot de passe provisoire')}<p>C’est fait. Le mot de passe provisoire de <b>${esc(p.name)}</b> est :</p><p style="font-family:'Courier Prime',monospace;font-size:28px;text-align:center;margin:10px 0;user-select:all">${esc(pw)}</p><p class="warn">Donne-le-lui maintenant : il ne sera plus affiché ensuite.</p><div class="cb"><button class="b p" data-c="joueur" data-id="${uid}">J’ai noté</button></div>`)}
+ catch(e){S.busy=0;const m=e.message||'';chefPw(uid,/could not find|remettre_mdp|PGRST202/i.test(m+' '+(e.code||''))?'Il manque une étape dans Supabase : lance le fichier supabase/mdp_oublie.sql dans le SQL Editor.':frErr(e))}
+}
+/* Réglages du jeu : sliders, enregistrés comme une ligne de la carte */
+function chefSettings(msg){
+ S.edit=1;
+ open(`${chefBar('Réglages du jeu')}<p class="warn">Ils s’appliquent ${carteCloud()?'sur tous les appareils, ':''}dès la prochaine partie. Un coup de feu déjà commencé garde ses réglages.</p>
+ <p class="perr" id="pErr" style="${msg&&msg[0]==='✓'?'color:var(--ok)':''}">${esc(msg||'')}</p>
+ <div class="rgs">${REG_F.map(([k,t,x,mi,ma,st,u])=>`<label class="rg"><span class="rgt">${t}<b id="rv_${k}">${REG[k]}${u}</b></span><input type="range" id="r_${k}" min="${mi}" max="${ma}" step="${st}" value="${REG[k]}" data-u="${u}" aria-label="${t}">${x||REG[k]!==REG_DEF[k]?`<small>${x}${REG[k]!==REG_DEF[k]?`${x?' ':''}<i>D’origine : ${REG_DEF[k]}${u}</i>`:''}</small>`:''}</label>`).join('')}</div>
+ <div class="cb"><button class="b p" data-c="reg-save">Enregistrer</button><button class="b" data-c="reg-reset">Réglages d’origine</button><button class="b" data-c="home">Annuler</button></div>`);
+}
+sheet.addEventListener('input',e=>{const r=e.target.closest('.rg input');if(r){const v=$('#rv_'+r.id.slice(2));if(v)v.textContent=r.value+r.dataset.u}});
+function confirmBox(title,text,action,id,danger){
+ open(`${chefBar(title)}<p>${text}</p><div class="cb"><button class="b" style="${danger?'background:var(--ko);color:#fff;border:0':''}" data-c="${action}" data-id="${id||''}" data-ok="1">Confirmer</button><button class="b p" data-c="${action==='role'?'joueur':action==='reg-reset'?'reglages':'home'}" data-id="${action==='role'?String(id).split('|')[0]:''}">Annuler</button></div>`);
+}
+function exportCarte(){
+ const data={app:'bar-tuba',version:1,exporte_le:new Date().toISOString(),lignes:CARTE};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ a.download=`carte-bar-tuba-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+ say('Carte exportée dans tes téléchargements.');
+}
+function importCarte(){
+ const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+ f.onchange=()=>{const file=f.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{
+  try{const d=JSON.parse(rd.result);if(d.app!=='bar-tuba'||!Array.isArray(d.lignes))throw 0;
+   const ok=d.lignes.filter(l=>l&&['recette','ingredient','garniture','reglages'].includes(l.type)&&typeof l.id==='string'&&l.id.length<=60);
+   S.imp=ok;confirmBox('Importer une carte',`Ce fichier contient ${ok.length} changement${ok.length>1?'s':''} (exporté le ${d.exporte_le?new Date(d.exporte_le).toLocaleDateString('fr-FR'):'?'}). Il remplace la carte actuelle de cet appareil${carteCloud()?' et de tous les appareils':''}.`,'import-ok','',true);
+  }catch(e){open(`${chefBar('Importer une carte')}<p class="perr">Ce fichier n’est pas une carte Bar Tuba.</p><div class="cb"><button class="b p" data-c="home">Retour</button></div>`)}};rd.readAsText(file)};
+ f.click();
+}
+function replaceCarte(lines){
+ CARTE=lines.map(l=>({type:l.type,id:l.id,donnees:l.supprime?null:l.donnees,supprime:!!l.supprime}));saveCarte();applyCarte();draw();
+ if(typeof cloudReplace==='function')cloudReplace(CARTE);
+}
+sheet.addEventListener('input',e=>{if(e.target.closest('#fm'))formSync()});
+sheet.addEventListener('change',e=>{if(e.target.closest('#fm'))formSync()});
+sheet.addEventListener('click',e=>{
+ const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,id=b.dataset.id;
+ if(!estChef())return;
+ if(c==='home'){S.edit=0;chefHome()}
+ if(c==='recettes')chefRecipes();
+ if(c==='ingredients')chefIngredients();
+ if(c==='garnitures')chefGarnishes();
+ if(c==='equipe')chefTeam();
+ if(c==='reglages')chefSettings();
+ if(c==='reg-save'){const d={};REG_F.forEach(([k])=>d[k]=+$('#r_'+k).value);const v=regClean(d),same=REG_F.every(([k])=>v[k]===REG_DEF[k]);
+  setLine('reglages','jeu',same?null:v,same);S.edit=0;sfx('servir',.6);chefSettings('✓ Réglages enregistrés.')}
+ if(c==='reg-reset'){if(!b.dataset.ok)return confirmBox('Réglages d’origine','Remettre tous les réglages du jeu comme à l’origine (coup de feu de 5 minutes, recette à 15 points…) ?','reg-reset','',false);
+  setLine('reglages','jeu',null,true);chefSettings('✓ Réglages d’origine remis.')}
+ if(c==='joueur')chefPlayer(id);
+ if(c==='mdp')chefPw(id);
+ if(c==='mdp-ok')resetPw(id);
+ if(c==='role'){const[uid,r]=id.split('|'),p=(S.team||[]).find(q=>q.uid===uid);if(!p)return;
+  if(!b.dataset.ok)return confirmBox(r==='chef'?'Donner l’accès chef':'Retirer l’accès chef',r==='chef'?`<b>${esc(p.name)}</b> pourra ajouter, modifier et supprimer les recettes, et gérer l’équipe. Continuer ?`:`<b>${esc(p.name)}</b> redeviendra joueur et ne pourra plus modifier la carte.${uid===P.uid?' Tu te retires l’accès à toi-même.':''}`,'role',id,r!=='chef');
+  setRole(uid,r)}
+ if(c==='row-add'){const box=$('#'+b.dataset.to);box.insertAdjacentHTML('beforeend',ingRow(b.dataset.to==='f_tops'?(ING.find(x=>x.f)||ING[0]).id:ING[0].id,null));formSync();box.lastElementChild.querySelector('.fi').focus()}
+ if(c==='row-del'){b.closest('.frow').remove();formSync()}
+ if(c==='r-new')recipeForm(null);
+ if(c==='r-edit')recipeForm(RB[id]);
+ if(c==='r-dup'){const[r]=readRecipe();r.n=r.n+' (copie)';recipeFormFill(r)}
+ if(c==='r-save'){const[r,err]=readRecipe();if(err){$('#pErr').textContent=err;return}
+  const rid=S.ed.id||newId('x_',r.n,x=>!!RB[x]||CARTE.some(l=>l.id===x&&l.type==='recette'));setLine('recette',rid,r,false);sfx('servir',.6);say(`Recette « ${r.n} » enregistrée.`);chefRecipes()}
+ if(c==='r-del'){if(!b.dataset.ok)return confirmBox('Retirer la recette',`Retirer <b>${esc(RB[S.ed.id].n)}</b> de la carte ? Elle ne tombera plus en ticket et disparaîtra du carnet.${DEF_RID.has(S.ed.id)?' Recette d’origine : tu pourras la remettre.':''}`,'r-del',S.ed.id,true);
+  setLine('recette',id,null,true);chefRecipes()}
+ if(c==='r-restore'){CARTE=CARTE.filter(l=>!(l.type==='recette'&&l.id===id));saveCarte();applyCarte();draw();if(typeof cloudLine==='function')cloudLine('recette',id,undefined);chefRecipes()}
+ if(c==='i-new')ingForm(null);
+ if(c==='i-edit')ingForm(I[id]);
+ if(c==='i-save'){const n=$('#i_n').value.trim(),pcb=$('#i_pcb').checked,pc=$('#i_pc').value.trim();
+  const err=!n?'Donne un nom.':ING.some(x=>x.id!==S.ed.id&&x.n.toLowerCase()===n.toLowerCase())?'Cet ingrédient existe déjà.':pcb&&!pc?'Indique l’unité (ex. : feuille(s)).':null;if(err){$('#pErr').textContent=err;return}
+  const d={n,g:+$('#i_g').value,c:$('#i_c').value,f:$('#i_f').checked,pc:pcb?pc:undefined};
+  setLine('ingredient',S.ed.id||newId('i_',n,x=>!!I[x]),d,false);chefIngredients()}
+ if(c==='i-del'){const u=usedBy(r=>S.ed.id in r.ings||S.ed.id in (r.top||{}));if(u.length){$('#pErr').textContent=`Impossible : utilisé dans ${u.join(', ')}.`;return}
+  if(!b.dataset.ok)return confirmBox('Supprimer l’ingrédient',`Supprimer <b>${esc(I[S.ed.id].n)}</b> ?`,'i-del',S.ed.id,true);
+  setLine('ingredient',id,null,true);chefIngredients()}
+ if(c==='g-new')garForm(null);
+ if(c==='g-edit')garForm(id);
+ if(c==='g-save'){const n=$('#g_n').value.trim();const err=!n?'Donne un nom.':Object.entries(GAR).some(([k,x])=>k!==S.ed.id&&x.toLowerCase()===n.toLowerCase())?'Cette garniture existe déjà.':null;if(err){$('#pErr').textContent=err;return}
+  setLine('garniture',S.ed.id||newId('g_',n,x=>x in GAR),{n,c:$('#g_c').value},false);chefGarnishes()}
+ if(c==='g-del'){const u=usedBy(r=>r.gar===S.ed.id);if(u.length){$('#pErr').textContent=`Impossible : utilisée dans ${u.join(', ')}.`;return}
+  if(!b.dataset.ok)return confirmBox('Supprimer la garniture',`Supprimer <b>${esc(GAR[S.ed.id])}</b> ?`,'g-del',S.ed.id,true);
+  setLine('garniture',id,null,true);chefGarnishes()}
+ if(c==='export')exportCarte();
+ if(c==='import')importCarte();
+ if(c==='import-ok'){replaceCarte(S.imp||[]);S.imp=null;say('Carte importée.');chefHome()}
+ if(c==='reset'){if(!b.dataset.ok)return confirmBox('Revenir à la carte d’origine',`Toutes les recettes, ingrédients et garnitures ajoutés ou modifiés seront effacés (les réglages du jeu sont gardés)${carteCloud()?', sur tous les appareils':''}. Pense à exporter la carte avant, pour la garder.`,'reset','',true);
+  replaceCarte(CARTE.filter(l=>l.type==='reglages'));say('Carte d’origine remise.');chefHome()}
+});
+/* « Dupliquer » : rouvre le formulaire pré-rempli, comme une nouvelle recette */
+function recipeFormFill(r){recipeForm(null);const set=(id,v)=>{const e=$('#'+id);if(e)e.value=v};
+ set('f_n',r.n);set('f_c',r.c);set('f_p',r.p??'');set('f_d',r.d||'');set('f_m',r.m);
+ document.querySelectorAll('[name=f_gl]').forEach(x=>x.checked=r.gl.includes(x.value));
+ if($('#f_hard'))$('#f_hard').checked=!!r.hard;if($('#f_dry'))$('#f_dry').checked=!!r.dry;set('f_st',r.st||'simple');if($('#f_stir'))$('#f_stir').checked=!!r.stir;
+ set('f_ice',r.ice==='opt'?'opt':r.ice?'oui':'non');set('f_gar',r.gar||'');if($('#f_salt'))$('#f_salt').checked=!!r.salt;
+ $('#f_ings').innerHTML=Object.entries(r.ings).map(([k,v])=>ingRow(k,v)).join('');$('#f_tops').innerHTML=Object.entries(r.top||{}).map(([k,v])=>ingRow(k,v)).join('');
+ formSync();}
+
+/* ---------- Comptes en ligne (Supabase) ----------
+   Seule la clé publique est ici : elle ne donne que les droits prévus par les règles
+   du serveur (RLS). Un joueur ne peut changer que sa progression ; seule une personne
+   avec l'accès chef peut écrire la carte ou donner l'accès chef. */
+const CLOUD={url:'https://gglvhdcnzqtixioujjcy.supabase.co',key:'sb_publishable_n8gYsg519b4FwaoCfA-g3A_tA75hUYp'};
+/* Le joueur ne donne qu'un prénom : on en tire une adresse interne, jamais affichée ni utilisée pour écrire */
+const normName=n=>String(n).trim().replace(/\s+/g,' ').normalize('NFC');
+const mailOf=n=>{const k=normName(n).toLowerCase();return slug(k).replace(/_/g,'.')+'.'+hashTxt(k).toString(36)+'@joueurs.bartuba.app'};
+let ACC=null;          /* {s:session, p:profil du compte, dirty:progression pas encore envoyée} */
+try{const x=JSON.parse(localStorage.getItem('bartuba-compte')||'null');if(x&&x.p)ACC=x}catch(e){}
+const saveAcc=()=>{try{ACC?localStorage.setItem('bartuba-compte',JSON.stringify(ACC)):localStorage.removeItem('bartuba-compte')}catch(e){}};
+const online=()=>!!(ACC&&ACC.s);
+async function api(path,{method='GET',body,auth=true,headers={},keepalive=false}={}){
+ const h={apikey:CLOUD.key,'Content-Type':'application/json',...headers};
+ if(auth){await fresh();if(!online()){const e=new Error('session');e.status=401;throw e}h.Authorization='Bearer '+ACC.s.at}
+ const r=await fetch(CLOUD.url+path,{method,headers:h,keepalive,body:body!==undefined?JSON.stringify(body):undefined});
+ const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const e=new Error((d&&(d.msg||d.message||d.error_description||d.error))||('HTTP '+r.status));e.status=r.status;e.code=d&&(d.error_code||d.code);throw e}
+ return d;
+}
+const setSess=d=>{ACC.s={at:d.access_token,rt:d.refresh_token,exp:Date.now()+(d.expires_in||3600)*1000,uid:d.user?d.user.id:ACC.s&&ACC.s.uid}};
+let refreshing=null;
+function fresh(){
+ if(!online()||Date.now()<ACC.s.exp-60000)return Promise.resolve();
+ if(!refreshing)refreshing=(async()=>{
+  try{const d=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{refresh_token:ACC.s.rt}});setSess(d);saveAcc()}
+  catch(e){if(e.status>=400&&e.status<500){ACC.s=null;saveAcc();drawWho()}}   /* session finie : il faudra se reconnecter */
+  finally{refreshing=null}})();
+ return refreshing;
+}
+const frErr=e=>{const m=(e&&e.message||'')+' '+(e&&e.code||'');
+ if(/fetch|network|load failed/i.test(m))return'Pas de connexion à internet. Réessaie plus tard, ou joue sur cet appareil.';
+ if(/invalid_credentials|invalid login/i.test(m))return'Prénom ou mot de passe incorrect.';
+ if(/user_already_exists|already registered|database error saving|duplicate key|pseudo_key/i.test(m))return'Ce prénom a déjà un compte : connecte-toi, ou ajoute l’initiale de ton nom.';
+ if(/weak_password|at least/i.test(m))return'Le mot de passe doit faire au moins 6 caractères.';
+ if(/rate|too many|over_/i.test(m))return'Trop d’essais d’affilée : attends quelques minutes.';
+ if(/session/.test(m))return'Ta session a expiré : reconnecte-toi.';
+ if(/same_password|should be different/i.test(m))return'Choisis un mot de passe différent de l’ancien.';
+ if(/carte_type_check|check constraint/i.test(m))return'Il manque une étape dans Supabase : lance le fichier supabase/reglages.sql dans le SQL Editor.';
+ if(/Réservé au chef/.test(m))return'Seul un compte avec l’accès chef peut faire ça.';
+ return'Le serveur a refusé : '+(e&&e.message||'erreur inconnue');};
+
+/* Progression : ce qui est rangé dans profils.progres */
+const progOf=p=>({best:p.best||{},rec:p.rec||{},errs:p.errs||{},served:p.served||0,sum:p.sum||0,rush:p.rush||{games:0,best:null},help:p.help||0});
+const fromRow=row=>({id:'c:'+row.id,uid:row.id,cloud:true,name:row.pseudo,role:row.role,mdp:!!row.mdp_provisoire,pin:null,since:Date.parse(row.cree_le)||Date.now(),seen:Date.parse(row.vu_le)||Date.now(),...progOf(row.progres||{})});
+/* Deux appareils ont joué : on garde le meilleur de chacun, la progression ne recule jamais */
+function mergeProg(a,b){
+ const best={...b.best};for(const[k,v]of Object.entries(a.best))if(best[k]==null||v>best[k])best[k]=v;
+ const rec={...b.rec};for(const[k,v]of Object.entries(a.rec))if(!rec[k]||v.n>rec[k].n)rec[k]=v;
+ const errs={...b.errs};for(const[k,v]of Object.entries(a.errs))errs[k]=Math.max(errs[k]||0,v);
+ const s=a.served>b.served?a:b,rb=[a.rush.best,b.rush.best].filter(v=>v!=null);
+ return{best,rec,errs,served:s.served,sum:s.sum,rush:{games:Math.max(a.rush.games||0,b.rush.games||0),best:rb.length?Math.max(...rb):null},help:Math.max(a.help,b.help)};
+}
+let pushT=null;
+const pushSoon=()=>{clearTimeout(pushT);pushT=setTimeout(pushNow,1500)};
+async function pushNow(keepalive){
+ clearTimeout(pushT);
+ if(!online()||!ACC.dirty)return;
+ const p=ACC.p;
+ try{await api('/rest/v1/profils?id=eq.'+ACC.s.uid,{method:'PATCH',keepalive,headers:{Prefer:'return=minimal'},body:{progres:progOf(p),vu_le:new Date().toISOString()}});
+  if(ACC&&ACC.p===p){ACC.dirty=0;saveAcc()}}catch(e){/* hors ligne : renvoyé plus tard */}
+}
+/* Appelé à chaque changement de progression du joueur en cours */
+const saveP=()=>{if(P&&P.cloud&&ACC&&ACC.p===P){ACC.dirty=1;saveAcc();pushSoon()}else saveDB()};
+const loadMe=async()=>{const rows=await api('/rest/v1/profils?select=*&id=eq.'+ACC.s.uid);if(!rows||!rows.length)throw new Error('profil introuvable');return fromRow(rows[0])};
+/* Récupère la progression et le rôle à jour (autre appareil, accès chef donné ou retiré) */
+async function syncMe(){
+ if(!online())return;
+ try{const me=await loadMe(),p=ACC.p,m=mergeProg(progOf(p),progOf(me));
+  const changed=JSON.stringify(m)!==JSON.stringify(mergeProg(progOf(me),progOf(me)));
+  Object.assign(p,m,{role:me.role,name:me.name,since:me.since,mdp:me.mdp});ACC.dirty=changed?1:0;saveAcc();if(changed)pushNow();
+  if(P===p){best=p.best;record=p.rush.best;drawWho();draw()}
+ }catch(e){}
+}
+async function signIn(name,pw){
+ const d=await api('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:mailOf(name),password:pw}});
+ const old=ACC&&ACC.p&&ACC.p.uid===d.user.id?ACC.p:null;   /* même compte : on garde ce qui n'était pas encore envoyé */
+ ACC={s:null,p:null,dirty:0};setSess(d);
+ const me=await loadMe();
+ if(old){Object.assign(me,mergeProg(progOf(old),progOf(me)));ACC.dirty=1}
+ ACC.p=me;saveAcc();if(ACC.dirty)pushNow();return me;
+}
+async function signUp(name,pw,from){
+ const d=await api('/auth/v1/signup',{method:'POST',auth:false,body:{email:mailOf(name),password:pw,data:{pseudo:name}}});
+ if(!d.access_token)throw new Error('Dans Supabase, « Confirm email » est encore activé : désactive-le.');
+ ACC={s:null,p:null,dirty:0};setSess(d);
+ const me=await loadMe();
+ if(from){Object.assign(me,progOf(from));ACC.dirty=1}
+ ACC.p=me;saveAcc();if(ACC.dirty)await pushNow();return me;
+}
+async function signOut(){
+ if(ACC&&ACC.dirty)await pushNow();
+ try{if(online())await api('/auth/v1/logout',{method:'POST'})}catch(e){}
+ ACC=null;saveAcc();
+}
+async function cloudTeam(){return(await api('/rest/v1/profils?select=*&order=pseudo')).map(fromRow)}
+
+/* ---------- La carte partagée ----------
+   Les changements du chef partent dans une file d'attente gardée sur l'appareil :
+   sans internet, ils sont envoyés plus tard, et la carte du serveur n'écrase pas
+   un changement qui n'est pas encore parti. En essai local (?dev=chef), tout reste ici. */
+const carteCloud=()=>!DEV_CHEF;
+let QUEUE=[];try{const x=JSON.parse(localStorage.getItem('bartuba-carte-attente')||'[]');if(Array.isArray(x))QUEUE=x}catch(e){}
+const saveQueue=()=>{try{localStorage.setItem('bartuba-carte-attente',JSON.stringify(QUEUE))}catch(e){}};
+let carteGen=0,flushing=null;
+const row=(l,uid)=>({type:l.type,id:l.id,donnees:l.supprime?null:l.donnees,supprime:!!l.supprime,modifie_le:new Date().toISOString(),modifie_par:uid});
+function cloudLine(type,id,val){
+ if(!carteCloud())return;carteGen++;
+ QUEUE.push({k:'line',type,id,val:val===undefined?null:val});saveQueue();flushQueue();
+}
+function cloudReplace(lines){
+ if(!carteCloud())return;carteGen++;
+ QUEUE=[{k:'rep',lines}];saveQueue();flushQueue();
+}
+function flushQueue(){
+ if(!flushing)flushing=(async()=>{
+  try{
+   while(QUEUE.length){
+    if(!online()||!P||!P.cloud||P.role!=='chef'){say('Changement gardé sur cet appareil : connecte-toi avec un compte chef pour l’envoyer à tous.');return}
+    const op=QUEUE[0],up={method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'}};
+    try{
+     if(op.k==='rep'){
+      await api('/rest/v1/carte?type=in.(recette,ingredient,garniture)',{method:'DELETE',headers:{Prefer:'return=minimal'}});
+      if(op.lines.length)await api('/rest/v1/carte?on_conflict=type,id',{...up,body:op.lines.map(l=>row(l,ACC.s.uid))});
+     }else if(op.val===null)await api(`/rest/v1/carte?type=eq.${op.type}&id=eq.${encodeURIComponent(op.id)}`,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+     else await api('/rest/v1/carte?on_conflict=type,id',{...up,body:row({type:op.type,id:op.id,...op.val},ACC.s.uid)});
+    }catch(e){
+     if(e.status===401||e.status===403||e.code==='42501'){QUEUE=[];saveQueue();say('Le serveur a refusé le changement : il faut l’accès chef.');pullCarte();return}
+     if(e.status>=400&&e.status<500){QUEUE.shift();saveQueue();say(frErr(e));continue}
+     say('Hors ligne : la carte sera envoyée au retour d’internet.');return;
+    }
+    QUEUE.shift();saveQueue();
+   }
+  }finally{flushing=null}})();
+ return flushing;
+}
+async function pullCarte(){
+ if(!carteCloud())return;
+ if(QUEUE.length){await flushQueue();if(QUEUE.length)return}
+ const g=carteGen;
+ try{const rows=await api('/rest/v1/carte?select=type,id,donnees,supprime&order=modifie_le',{auth:false});
+  if(g!==carteGen||QUEUE.length)return;   /* un changement est parti entre-temps */
+  const L=rows.map(l=>({type:l.type,id:l.id,donnees:l.supprime?null:l.donnees,supprime:!!l.supprime}));
+  if(JSON.stringify(L)!==JSON.stringify(CARTE)){CARTE=L;saveCarte();applyCarte();draw();
+   /* coup de main : la liste suit, mais une fiche ouverte ou une recherche en cours ne bouge pas */
+   if(S.svc&&!SV.r&&document.activeElement?.id!=='svQ')svcList()}
+ }catch(e){/* hors ligne : on garde la carte de la dernière fois */}
+}
+let lastPull=Date.now();
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(ACC&&ACC.dirty)pushNow(true)}
+ else{if(Date.now()-lastPull>120000){lastPull=Date.now();pullCarte();syncMe()}}
+});
+addEventListener('online',()=>{pushNow();if(QUEUE.length)flushQueue()});
+/* Tablette restée ouverte toute la journée : on regarde toutes les 5 minutes si le chef a changé la carte
+   ou les réglages (pas pendant un coup de feu, ni pendant que le chef modifie une fiche) */
+setInterval(()=>{if(document.hidden||S.rush||S.edit)return;lastPull=Date.now();pullCarte()},5*60*1000);
+
+const $$=s=>[...document.querySelectorAll(s)];
+/* ---------- Coup de main au bar ----------
+   Pour quelqu'un qui vient aider pendant le rush : toutes les recettes de la carte,
+   rangées par catégorie, avec les étapes en grand et la voix du chef.
+   Ce n'est pas le jeu : pas de note, pas de chrono, pas de compte. */
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const deN=n=>{n=n.replace(/\s*\(.*?\)/g,'');return(/^[aeiouyhéèêàâîôœ]/i.test(n)?'d’':'de ')+lc(n)};
+/* Doses à dire à voix haute : « 1 centilitre et demi », « 3 rondelles de concombre » */
+function saidDose(k,ml){
+ const x=I[k];
+ if(x.pc){const root=x.pc.replace(/\(s\)$/,''),nm=lc(x.n);
+  return nm.startsWith(root)?`${ml} ${ml>1?nm.replace(root,root+'s'):nm}`:`${ml} ${ml>1?root+'s':root} ${deN(x.n)}`}
+ const cl=ml/10,e=Math.floor(cl),f=Math.round((cl-e)*100)/100;
+ const q=f===.5?(e?`${e} centilitre${e>1?'s':''} et demi`:'un demi-centilitre'):cl===.25?'un quart de centilitre':`${fmtN(cl)} centilitre${cl>1?'s':''}`;
+ return`${q} ${deN(x.n)}`;
+}
+const GLV={highball:'un verre highball',old:'un verre old fashioned',coupette:'une coupette',martini:'un verre à martini',vin:'un grand verre à vin',pastis:'un verre à pastis',t_esp:'une tasse à espresso',t_gde:'une grande tasse',t_cap:'une tasse à cappuccino'};
+const shownDose=(k,ml)=>I[k].pc?saidDose(k,ml):`${I[k].n} ${fmt(k,ml)}`;
+const joinSaid=a=>a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a[0]||'';
+/* Les étapes en vrai, au comptoir : {t: texte affiché, v: texte lu par le chef} */
+function svcSteps(r){
+ const s=[],add=(t,v)=>s.push({t,v:v||t}),gl=r.gl.map(x=>GL[x].n),glS=gl.join(' ou ');
+ const ing=Object.entries(r.ings),top=Object.entries(r.top||{});
+ s.push({t:r.n,v:`${r.n}.${r.d?' '+r.d.replace(/[.\s]*$/,'.'):''}`,intro:1});
+ add(`Verre : ${glS}${r.ice===false&&r.m!=='coffee'?', bien froid':''}`,`Prends ${r.gl.map(x=>GLV[x]||'un verre '+lc(GL[x].n)).join(', ou ')}${r.ice===false&&r.m!=='coffee'?', bien froid':''}.`);
+ if(r.salt)add('Si le client le veut : bordure de sel, avant de remplir','Si le client le veut, fais une bordure de sel sur le verre, avant de le remplir.');
+ if(r.m==='coffee'){
+  add('Moudre et tasser le café dans le porte-filtre','Mouds le café et tasse-le bien dans le porte-filtre.');
+  add(`Extraction : ${fmt('cafe',r.ings.cafe)} de café`,`Lance l’extraction : ${saidDose('cafe',r.ings.cafe)}.`);
+  if(r.ings.lait_c)add(`Chauffer le lait à la buse vapeur, puis verser ${fmt('lait_c',r.ings.lait_c)}`,`Chauffe le lait à la buse vapeur, puis verse ${saidDose('lait_c',r.ings.lait_c)}.`);
+  if(r.ings.lait_m)add(`Faire mousser le lait à la buse vapeur, puis verser ${fmt('lait_m',r.ings.lait_m)}`,`Fais mousser le lait à la buse vapeur, puis verse ${saidDose('lait_m',r.ings.lait_m)}.`);
+ }else if(r.m==='build'){
+  if(r.ice===true)add('Remplir le verre de glaçons','Remplis le verre de glaçons.');
+  add(`Verser : ${ing.map(([k,v])=>shownDose(k,v)).join(', ')}`,`Verse ${joinSaid(ing.map(([k,v])=>saidDose(k,v)))}.`);
+  if(top.length)add(`Compléter avec : ${top.map(([k,v])=>shownDose(k,v)).join(', ')}`,`Complète avec ${joinSaid(top.map(([k,v])=>saidDose(k,v)))}.`);
+  if(r.ice==='opt')add('Glaçons si le client en veut, toujours après l’eau','Des glaçons si le client en veut, mais toujours après l’eau.');
+  if(r.stir)add('Remuer doucement','Remue doucement dans le verre.');
+ }else{
+  const st=r.m==='stir',cont=st?'verre à mélange':'shaker',le=st?'le verre à mélange':'le shaker';
+  const sol=ing.filter(([k])=>I[k].pc),liq=ing.filter(([k])=>!I[k].pc);
+  if(sol.length)add(`Dans le ${cont} : ${sol.map(([k,v])=>shownDose(k,v)).join(', ')}${r.ings.concombre?', puis écraser au pilon':''}`,`Dans ${le}, mets ${joinSaid(sol.map(([k,v])=>saidDose(k,v)))}${r.ings.concombre?', et écrase au pilon':''}.`);
+  add(`Dans le ${cont} : ${liq.map(([k,v])=>shownDose(k,v)).join(', ')}`,`${sol.length?'Ajoute':'Dans '+le+', verse'} ${joinSaid(liq.map(([k,v])=>saidDose(k,v)))}.`);
+  if(r.dry)add('Dry shake : secouer d’abord sans glace','Fais d’abord un dry shake : secoue sans glace, pour faire mousser.');
+  add(`Remplir le ${cont} de glaçons`,`Remplis ${le} de glaçons.`);
+  add(st?'Remuer 20 à 30 secondes':r.hard?'Secouer très fort, 15 à 20 secondes':'Secouer 12 à 15 secondes',st?'Remue à la cuillère, 20 à 30 secondes.':r.hard?'Secoue très fort, 15 à 20 secondes.':'Secoue bien, 12 à 15 secondes.');
+  if(r.ice)add('Glaçons frais dans le verre','Mets des glaçons frais dans le verre.');
+  add(r.st==='double'?'Double filtrer dans le verre (passoire + tamis fin)':'Filtrer dans le verre',r.st==='double'?'Filtre dans le verre avec la passoire et le tamis fin.':'Filtre dans le verre, avec la passoire.');
+  if(top.length)add(`Compléter dans le verre : ${top.map(([k,v])=>shownDose(k,v)).join(', ')}`,`Complète dans le verre avec ${joinSaid(top.map(([k,v])=>saidDose(k,v)))}.`);
+ }
+ if(r.gar)add(`Garniture : ${GAR[r.gar]}`,`Ajoute la garniture : ${lc(GAR[r.gar])}.`);
+ add('C’est prêt : poser sur le comptoir','C’est prêt, pose-le sur le comptoir.');
+ return s;
+}
+/* Voix de la tablette : la meilleure voix française de l'appareil (France d'abord, puis les voix « naturelles ») */
+let FRV=null;
+function frVoice(){
+ if(FRV)return FRV;let L=[];try{L=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang))}catch(e){}
+ const sc=x=>(/fr[-_]FR/i.test(x.lang)?4:0)+(/natural|neural|premium|enhanced|google|amélie|thomas|audrey/i.test(x.name)?2:0)+(x.localService?1:0);
+ FRV=L.sort((a,b)=>sc(b)-sc(a))[0]||null;return FRV;
+}
+try{speechSynthesis.addEventListener('voiceschanged',()=>{FRV=null;frVoice()});speechSynthesis.getVoices()}catch(e){}
+/* Voix : le fichier du chef s'il correspond encore au texte, sinon la voix de la tablette */
+let VR={};fetch('sons/recettes/voix.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>VR=d||{}).catch(()=>{});
+const vKey=t=>hashTxt(t).toString(36);
+let sAud=null,sRun=0;
+function sStop(){sRun++;if(sAud){sAud.pause();sAud=null}try{speechSynthesis.cancel()}catch(e){}$$('#svc .playing').forEach(x=>x.classList.remove('playing'))}
+function sSay(id,i,text){
+ return new Promise(res=>{
+  const k=`${id}_${i}`;
+  if(VR[k]===vKey(text)){const a=new Audio(`sons/recettes/${k}.mp3`);sAud=a;a.onended=a.onerror=()=>res();a.play().catch(()=>res());return}
+  try{const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.95;const v=frVoice();if(v)u.voice=v;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}
+ });
+}
+async function sPlay(r,from,to,mark){
+ sStop();const run=sRun,L=svcSteps(r);
+ for(let i=from;i<=to&&i<L.length;i++){if(run!==sRun)return;mark&&mark(i);await sSay(r.id,i,L[i].v);if(run!==sRun)return;await new Promise(z=>setTimeout(z,250))}
+ if(run===sRun){mark&&mark(-1);sAud=null}
+}
+/* L'écran reste allumé pendant le coup de main */
+let wake=null;
+const wakeOn=async()=>{try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}};
+const wakeOff=()=>{try{wake&&wake.release()}catch(e){}wake=null};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.svc)wakeOn()});
+
+const SV={cat:'all',q:'',r:null,step:0};
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ICE=r=>r.m==='coffee'?'':r.ice===true?'Avec glaçons':r.ice==='opt'?'Glaçons au choix':'Sans glaçons';
+function svcOpen(){
+ S.svc=1;$('#svc').hidden=false;document.body.classList.add('svc-on');
+ clearInterval(timer);timer=null;if(S.rush){S.paused=1}
+ try{loopStop();if(vEl){vEl.pause();vQ=null}}catch(e){}
+ amb();wakeOn();svcList();
+}
+function svcClose(){sStop();S.svc=0;$('#svc').hidden=true;document.body.classList.remove('svc-on');wakeOff();amb()}
+function svcList(){
+ sStop();SV.r=null;
+ const q=norm(SV.q.trim()),L=R.filter(r=>(SV.cat==='all'||r.c===SV.cat)&&(!q||norm(r.n).includes(q)));
+ $('#svcBody').innerHTML=`<div class="sv-top"><input id="svQ" class="fld" type="search" placeholder="Chercher une recette…" value="${esc(SV.q)}" autocomplete="off" aria-label="Chercher une recette">
+ <div class="sv-cats">${[['all','Tout'],...Object.entries(CATS)].map(([k,n])=>`<button class="b${SV.cat===k?' on':''}" data-sv="cat" data-k="${k}">${n}</button>`).join('')}</div></div>
+ ${L.length?`<div class="sv-grid">${L.map(r=>`<button class="sv-tile" data-sv="rec" data-id="${r.id}"><b>${esc(r.n)}</b><span>${r.gl.map(x=>GL[x].n).join(' / ')}${ICE(r)?' · '+ICE(r):''}</span><i>${CATS[r.c]}</i></button>`).join('')}</div>`:`<p class="sv-none">Aucune recette ne correspond à « ${esc(SV.q)} ».</p>`}`;
+ $('#svcBack').hidden=true;$('#svcTitle').textContent='Coup de main au bar';
+}
+function svcRecipe(id){
+ const r=RB[id];if(!r)return svcList();
+ sStop();SV.r=r;SV.step=0;
+ const L=svcSteps(r);
+ $('#svcTitle').textContent=r.n;$('#svcBack').hidden=false;
+ $('#svcBody').innerHTML=`<div class="sv-rec">
+ <div class="sv-head"><div><h2>${esc(r.n)}</h2>${r.d?`<p>${esc(r.d)}</p>`:''}</div>
+ <div class="sv-play"><button class="b p big" data-sv="all">▶ Écouter la recette</button><button class="b big" data-sv="step" data-i="1">Étape par étape</button></div></div>
+ <div class="sv-badges"><span><small>Verre</small>${r.gl.map(x=>GL[x].n).join(' ou ')}</span>${ICE(r)?`<span><small>Glace</small>${ICE(r)}</span>`:''}${r.gar?`<span><small>Garniture</small>${GAR[r.gar]}</span>`:''}</div>
+ <div class="sv-cols"><table class="sv-ing">${Object.entries(r.ings).map(([k,v])=>`<tr><td>${I[k].pc?lc(I[k].n).replace(/^./,c=>c.toUpperCase()):I[k].n}</td><td>${I[k].pc?v+' '+(v>1?I[k].pc.replace('(s)','s'):I[k].pc.replace('(s)','')):fmt(k,v)}</td></tr>`).join('')}${Object.entries(r.top||{}).map(([k,v])=>`<tr><td>${I[k].n} <small>pour compléter</small></td><td>${fmt(k,v)}</td></tr>`).join('')}</table>
+ <ol class="sv-steps">${L.slice(1).map((x,i)=>`<li data-sv="tick" data-i="${i+1}"><span>${esc(x.t)}</span></li>`).join('')}</ol></div></div>`;
+ $('#svc').scrollTop=0;
+}
+function svcStep(i){
+ const r=SV.r,L=svcSteps(r);i=Math.max(1,Math.min(L.length-1,i));SV.step=i;
+ $('#svcBody').innerHTML=`<div class="sv-one"><p class="sv-n">Étape ${i} sur ${L.length-1}</p><div class="sv-bar"><i style="width:${Math.round(i/(L.length-1)*100)}%"></i></div>
+ <p class="sv-big">${esc(L[i].t)}</p>
+ <div class="sv-nav"><button class="b big" data-sv="step" data-i="${i-1}" ${i<=1?'disabled':''}>◀ Précédente</button><button class="b big" data-sv="again">↻ Répéter</button>${i<L.length-1?`<button class="b p big" data-sv="step" data-i="${i+1}">Suivante ▶</button>`:`<button class="b p big" data-sv="done">Terminé</button>`}</div>
+ <p style="text-align:center"><button class="lk" data-sv="rec" data-id="${r.id}">Voir toute la recette</button></p></div>`;
+ sPlay(r,i,i);
+}
+function svcInit(){
+ $('#svc').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sv]');if(!b)return;const a=b.dataset.sv;
+  if(a==='cat'){SV.cat=b.dataset.k;svcList()}
+  if(a==='rec')svcRecipe(b.dataset.id);
+  if(a==='list')svcList();
+  if(a==='all'){if(b.classList.contains('playing'))return sStop();b.classList.add('playing');b.textContent='■ Arrêter';
+   sPlay(SV.r,0,99,i=>{$$('.sv-steps li').forEach(li=>li.classList.toggle('now',+li.dataset.i===i));if(i<0){b.classList.remove('playing');b.textContent='▶ Écouter la recette'}})}
+  if(a==='step')svcStep(+b.dataset.i);
+  if(a==='again')sPlay(SV.r,SV.step,SV.step);
+  if(a==='done'){sStop();svcList()}
+  if(a==='tick')b.classList.toggle('ok');
+ });
+ $('#svc').addEventListener('input',e=>{if(e.target.id==='svQ'){SV.q=e.target.value;const p=e.target.selectionStart;svcList();const f=$('#svQ');f.focus();f.setSelectionRange(p,p)}});
+ on('#svcBack','click',svcList);
+ on('#svcHome','click',()=>{svcClose();showSplash()});
+ on('#svcGame','click',()=>{svcClose();enterGame()});
+}
+/* pour scripts/voix_recettes.py : les textes que le chef doit lire */
+window.barTubaVoixRecettes=()=>R.map(r=>({id:r.id,n:r.n,clips:svcSteps(r).map(x=>({texte:x.v,h:vKey(x.v)}))}));
+
+/* ---------- Démarrage ---------- */
+arrows();document.querySelectorAll('.sx').forEach(x=>roA.observe(x));
+applyCarte();
+setMode('apprenti');
+pullCarte();if(ACC&&ACC.dirty)pushNow();syncMe();
+let seen=false;try{seen=localStorage.getItem('bartuba-vu')}catch(e){}
+/* L'écran titre s'efface au premier toucher, qui débloque aussi les sons */
+function enterGame(){$('#splash').classList.add('out');S.home=0;amb();if(!S.entered){S.entered=1;showWho()}else hello()}
+function showSplash(){$('#splash').classList.remove('out');S.home=1;amb()}
+/* Retour à l'accueil depuis le jeu ; pendant un coup de feu, on demande d'abord */
+function goHome(){
+ if(S.rush){clearInterval(timer);timer=null;S.paused=1;
+  return open(`<h2>Quitter le coup de feu ?</h2><p>La partie en cours sera perdue.</p><div class="cb"><button class="b" style="background:var(--ko);color:#fff;border:0" data-x="home-ok">Revenir à l’accueil</button><button class="b p" data-x="close">Continuer la partie</button></div>`)}
+ try{loopStop();if(vEl){vEl.pause();vQ=null}}catch(e){}
+ showSplash();
+}
+on('#bHome','click',()=>{sfx('ui_tap',.6);goHome()});
+on('#bEnter','click',enterGame);
+/* Démo d'une minute : chargée seulement quand on la demande, jamais gardée sur l'appareil */
+function showDemo(){
+ close();S.demo=1;amb();try{loopStop();if(vEl){vEl.pause();vQ=null}}catch(e){}
+ const d=$('#demo'),v=d.querySelector('video'),er=d.querySelector('.dm-err');
+ er.hidden=true;v.onerror=()=>{er.hidden=false};v.src='demo.mp4';d.hidden=false;v.play().catch(()=>{});$('#demoX').focus();
+}
+function closeDemo(){
+ const d=$('#demo');if(d.hidden)return;const v=d.querySelector('video');
+ v.pause();v.onerror=null;v.removeAttribute('src');v.load();d.hidden=true;S.demo=0;amb();
+ const accueil=!$('#splash').classList.contains('out');
+ if(!accueil&&!S.svc&&!S.pick&&!ov.classList.contains('show')){hello();if(S.mode!=='rush'&&!S.tickets.length){addTicket(1);draw()}}
+}
+on('#bDemo','click',showDemo);on('#demoX','click',closeDemo);
+$('#demo').querySelector('video').addEventListener('ended',closeDemo);
+on('#bSvc','click',()=>{if(S.rush)setMode('apprenti');$('#splash').classList.add('out');S.home=0;svcOpen()});
+svcInit();
+/* Badge de l'hébergeur : on lui laisse la place en bas, quand il est là */
+const nlb=()=>document.documentElement.style.setProperty('--nlb',document.getElementById('nl-badge-frame')?'70px':'0px');
+new MutationObserver(nlb).observe(document.body,{childList:true});nlb();
+/* Appli installable : hors ligne grâce à sw.js (pas en local, pour toujours voir la dernière version) */
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if('serviceWorker' in navigator&&!LOCAL)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let instEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('#bInstall').hidden=false});
+addEventListener('appinstalled',()=>{instEvt=null;$('#bInstall').hidden=true;$('#iosTip').hidden=true});
+on('#bInstall','click',async()=>{if(instEvt){instEvt.prompt();await instEvt.userChoice.catch(()=>{});instEvt=null;$('#bInstall').hidden=true}else $('#iosTip').hidden=!$('#iosTip').hidden});
+if(!STANDALONE&&!LOCAL&&/iPad|iPhone|iPod/.test(navigator.userAgent)||(!STANDALONE&&!LOCAL&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('#bInstall').hidden=false;
+drawWho();
+}
+</script>
+</body>
+</html>
